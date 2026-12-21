@@ -22,3 +22,7 @@
 !/figures/examples/
 /figures/examples/*
 !/figures/examples/[a-f].jpg
+!/figures/dataset-statistics.png
+!/figures/dataset-statistics.pdf
+!/figures/class-overlap.png
+!/stats/cooccurrence.csv
