@@ -1,3 +1,12 @@
 /*
 !/.gitignore
 !/README.md
+!/figures/
+/figures/*
+!/figures/classes.png
+!/figures/cooccurrence.png
+!/figures/distribution.png
+!/figures/labels.png
+!/stats/
+/stats/*
+!/stats/classes.csv
