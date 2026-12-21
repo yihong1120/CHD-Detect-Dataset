@@ -14,3 +14,11 @@
 !/figures/category-splits.png
 !/figures/locations.png
 !/figures/dataset-report.pdf
+!/docs/
+/docs/*
+!/docs/gallery.md
+!/docs/annotations.md
+!/docs/statistics.md
+!/figures/examples/
+/figures/examples/*
+!/figures/examples/[a-f].jpg
