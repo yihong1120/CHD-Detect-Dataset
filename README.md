@@ -1,64 +1,68 @@
 <p align="center">
-  <a href="https://github.com/yihong1120/Construction-Hazard-Detection">Construction Hazard Detection</a> · <strong>Detect 物件偵測</strong> · <a href="https://github.com/yihong1120/CHD-Pose-Dataset">Pose 姿態估計</a>
+  <strong>English (UK)</strong> · <a href="README-fr.md">Français</a> · <a href="README-zh-tw.md">繁體中文</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/yihong1120/Construction-Hazard-Detection">Construction Hazard Detection</a> · <strong>Object detection</strong> · <a href="https://github.com/yihong1120/CHD-Pose-Dataset">Pose estimation</a>
 </p>
 
 <h1 align="center">CHD Detect Dataset</h1>
 
 <p align="center">
-  工地危害偵測專案的 <code>YOLO Detect</code> 資料集，以外框標記人員、防護裝備、施工機具、車輛與道路設施。
+  A <code>YOLO Detect</code> dataset with bounding boxes for people, protective equipment, machinery, vehicles and roadside infrastructure.
 </p>
 
 <p align="center">
-  <strong>19,325</strong> 張影像　·　<strong>31</strong> 類物件　·　<strong>169,863</strong> 個標註框
+  <strong>19,325</strong> images · <strong>31</strong> classes · <strong>169,863</strong> bounding boxes
 </p>
 
 <p align="center">
-  <a href="https://1drv.ms/u/c/fe8347250d266d29/IQBPGofzRJs7TKHWB8mmndqQAQDoRLQ8PMHdzVR-QjpEDVY?e=c6aby3"><strong>下載 Detect 資料集</strong></a> ·
-  <a href="#快速開始">快速開始</a> ·
-  <a href="#物件類別總表">類別</a> ·
-  <a href="#標註欄位與屬性">標註</a> ·
-  <a href="#分布分析">統計</a> ·
-  <a href="#標註圖集">圖集</a> ·
-  <a href="#資料品質與限制">品質</a> ·
-  <a href="#來源與授權">CC BY 4.0</a>
+  <a href="https://1drv.ms/u/c/fe8347250d266d29/IQBPGofzRJs7TKHWB8mmndqQAQDoRLQ8PMHdzVR-QjpEDVY?e=c6aby3"><strong>Download Detect</strong></a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#object-classes">Classes</a> ·
+  <a href="#annotation-format">Annotations</a> ·
+  <a href="#dataset-statistics">Statistics</a> ·
+  <a href="#annotation-gallery">Gallery</a> ·
+  <a href="#data-quality-and-limitations">Quality</a> ·
+  <a href="#sources-and-licence">CC BY 4.0</a>
 </p>
 
-## 標註示例
+## Annotated examples
 
-![人員與防墜裝備、挖掘機裝車、堆高機搬運與高空作業平台](examples/example-a.jpg)
+![Personal protective equipment, an excavator loading a lorry, a forklift truck and an aerial work platform](examples/example-a.jpg)
 
-**A1** 標出人員、安全帽和防墜肩帶。**A2** 的挖斗伸到車斗上方，挖掘機與傾卸卡車的框彼此重疊。**A3、A4** 可對照堆高機駕駛與高空作業平台上的人員。
+**A1** shows separate boxes for a person, a helmet and harness straps. In **A2**, the bucket reaches over the tipper body, so the excavator and lorry boxes overlap. Compare the forklift driver in **A3** with the people on the platform in **A4**.
 
-[查看其餘 20 張示例](#標註圖集) · [對照 A1 的原始標註](#標註欄位與屬性)
+[Browse the other 20 examples](#annotation-gallery) · [Read the labels for A1](#annotation-format)
 
-## 快速開始
+## Quick start
 
-這個儲存庫收錄[標註示例](examples/)、[統計圖表](charts/)、[分析報告](reports/)和[統計資料](metadata/)。
+This repository contains [annotated examples](examples/), [charts](charts/), [reports](reports/) and [data tables](metadata/).
 
-### 下載與檢查
+### Download and verify the dataset
 
-從 [OneDrive 下載 Detect 資料集](https://1drv.ms/u/c/fe8347250d266d29/IQBPGofzRJs7TKHWB8mmndqQAQDoRLQ8PMHdzVR-QjpEDVY?e=c6aby3)（[CC BY 4.0 適用範圍與第三方素材](#來源與授權)）。解壓後進入含有 `data.yaml` 的目錄，後續指令都在這裡執行。下載包的主要檔案如下。
+[Download the Detect dataset from OneDrive](https://1drv.ms/u/c/fe8347250d266d29/IQBPGofzRJs7TKHWB8mmndqQAQDoRLQ8PMHdzVR-QjpEDVY?e=c6aby3) and check [which files CC BY 4.0 covers](#sources-and-licence). Extract the archive and run the commands below from the directory containing `data.yaml`. The main files are shown below.
 
 ```text
 .
-├── data.yaml          # 類別 ID、名稱與分割路徑
+├── data.yaml          # Class IDs, names and split paths
 ├── README.md
 ├── images/
-│   ├── train/         # 15,460 張 JPEG
-│   └── val/           #  3,865 張 JPEG
+│   ├── train/         # 15,460 JPEG images
+│   └── val/           #  3,865 JPEG images
 └── labels/
-    ├── train/         # 135,077 個框
-    └── val/           #  34,786 個框
+    ├── train/         # 135,077 boxes
+    └── val/           #  34,786 boxes
 ```
 
-訓練集與驗證集的影像張數約為 **80% / 20%**，沒有獨立測試集。影像和標註依分割與檔名配對，例如 `images/val/abc.jpg` 對應 `labels/val/abc.txt`。每個物件占一行。
+The training and validation sets contain roughly **80% and 20%** of the images respectively. There is no separate test set. Match files by split and base name. For example, `images/val/abc.jpg` pairs with `labels/val/abc.txt`, with one line per object.
 
-> **跨任務訓練前請先核對分割。** Detect 和 Pose 共用影像，其中 [6,158 張在兩個任務中分屬不同集合](#資料品質與限制)。同名類別的 ID 也可能不同，例如交通錐在 Detect 是 `7`，在 Pose 是 `1`。
+> **Check the splits before training across tasks.** Detect and Pose share the same images, but [6,158 images switch between training and validation](#data-quality-and-limitations). Class IDs also differ. A traffic cone is `7` in Detect and `1` in Pose.
 
 <details>
-<summary>用 Python 3 檢查下載的影像、標註配對及框數</summary>
+<summary>Check image and label pairs and count boxes with Python 3</summary>
 
-以下程式只使用 Python 標準函式庫。影像與標註檔名一一對應且數量符合本版時，程式會印出訓練和驗證資料的總數。
+This script uses only the Python standard library. It prints the totals for each split once the file names match and the counts agree with this release.
 
 ```python
 from pathlib import Path
@@ -67,70 +71,70 @@ for split, expected in {"train": (15460, 135077), "val": (3865, 34786)}.items():
     images = {p.stem for p in (Path("images") / split).glob("*.jpg")}
     labels = {p.stem: p for p in (Path("labels") / split).glob("*.txt")}
     if images != labels.keys():
-        raise ValueError(f"{split} 有 {len(images ^ labels.keys())} 個未配對檔名")
+        raise ValueError(f"{split} — {len(images ^ labels.keys())} unmatched file names")
     boxes = sum(
         1 for path in labels.values()
         for line in path.read_text(encoding="utf-8").splitlines() if line.strip()
     )
     if (len(images), boxes) != expected:
-        raise ValueError(f"{split} 的影像或標註框數與此版不符")
-    print(f"{split}  {len(images):,} 張影像  {boxes:,} 個框")
+        raise ValueError(f"{split} — counts differ from this release")
+    print(f"{split}  {len(images):,} images  {boxes:,} boxes")
 ```
 
 </details>
 
-### 開始訓練
+### Train a model
 
-若尚未安裝 [Ultralytics](https://docs.ultralytics.com/quickstart/)，請先執行 `python -m pip install ultralytics`。在 Bash 執行下列指令，依提示輸入本機[物件偵測模型](https://docs.ultralytics.com/tasks/detect/)的權重路徑。更多參數見[訓練指南](https://docs.ultralytics.com/modes/train/)。
+Install [Ultralytics](https://docs.ultralytics.com/quickstart/) with `python -m pip install ultralytics` if needed. Run the following in Bash and enter the local path to your [YOLO Detect weights](https://docs.ultralytics.com/tasks/detect/) when prompted. See the [training guide](https://docs.ultralytics.com/modes/train/) for more options.
 
 ```bash
-read -r -p "物件偵測模型權重檔路徑 (.pt) " weights
+read -r -p "Path to Detect model weights (.pt) " weights
 yolo detect train data="$PWD/data.yaml" model="$weights"
 ```
 
-## 物件類別總表
+## Object classes
 
-ID 順序與 `data.yaml` 一致。**訓練、驗證、合計** 計算標註框數，**張數** 計算含有該類的影像數。例如 [B4](#道路與土木施工) 有 7 個交通錐，計為 7 框、1 張。
+IDs follow `data.yaml`. **Training**, **Validation** and **Total** count boxes. **Images** counts distinct images containing the class. The 7 cones in [B4](#roadworks-and-civil-engineering) count as 7 boxes in 1 image.
 
-點選圖號可跳到對應畫面。每組 1–4 號依序位於左上、右上、左下、右下。
+Select an example to jump to its panel. Images 1–4 run from top left to top right, then bottom left to bottom right.
 
-| ID | 類別與示例 | 中文與辨識說明 | 訓練 | 驗證 | 合計 | 張數 |
+| ID | Class and example | Description | Training | Validation | Total | Images |
 |---:|---|---|---:|---:|---:|---:|
-| 0 | `person` [A1](#標註示例) | **人員**<br>全身或可見部位，含非工人與兒童。 | 32,471 | 7,801 | 40,272 | 10,893 |
-| 1 | `helmet` [A1](#標註示例) | **安全帽**<br>含工地、機車與自行車用安全帽。 | 7,994 | 2,089 | 10,083 | 4,027 |
-| 2 | `no_helmet` [C2](#人員與防護裝備) | **未戴安全帽**<br>框住能判斷未戴安全帽的頭部。 | 15,512 | 3,517 | 19,029 | 5,891 |
-| 3 | `safety_vest` [A1](#標註示例) | **安全背心與防墜裝備**<br>含背心、獨立黃色肩帶及防墜帶。 | 7,706 | 2,112 | 9,818 | 4,089 |
-| 4 | `no_safety_vest` [C3](#人員與防護裝備) | **未穿安全背心**<br>框住能判斷未穿背心的軀幹。 | 16,356 | 3,634 | 19,990 | 6,677 |
-| 5 | `mask` [C1](#人員與防護裝備) | **口罩**<br>可見口罩，含獨立放置的口罩。 | 1,039 | 345 | 1,384 | 644 |
-| 6 | `no_mask` [A3](#標註示例) | **未戴口罩**<br>框住能判斷未戴口罩的臉部。 | 7,999 | 1,964 | 9,963 | 4,620 |
-| 7 | `safety_cone` [B4](#道路與土木施工) | **交通錐**<br>錐形警示設施，常沿道路成列擺放。 | 7,364 | 3,161 | 10,525 | 1,536 |
-| 8 | `excavator` [A2](#標註示例) | **挖掘機**<br>以動臂、斗桿及挖斗挖掘或裝車。 | 2,896 | 1,142 | 4,038 | 2,972 |
-| 9 | `bulldozer` [B2](#道路與土木施工) | **推土機**<br>前方有寬推土鏟，可推移土石。 | 474 | 124 | 598 | 513 |
-| 10 | `loader` [D1](#大型施工機具) | **裝載機**<br>以車前大型鏟斗鏟取及裝載物料。 | 1,278 | 293 | 1,571 | 1,348 |
-| 11 | `road_roller` [D2](#大型施工機具) | **壓路機**<br>以鋼輪或輪胎壓實路面。 | 510 | 130 | 640 | 530 |
-| 12 | `asphalt_paver` [B1](#道路與土木施工) | **瀝青鋪築機**<br>將瀝青混合料攤鋪於路面。 | 167 | 34 | 201 | 188 |
-| 13 | `crane` [D3](#大型施工機具) | **起重機**<br>以吊臂或塔架吊運物料。 | 1,849 | 473 | 2,322 | 1,490 |
-| 14 | `forklift` [A3](#標註示例) | **堆高機**<br>以貨叉及升降架搬運貨物。 | 898 | 152 | 1,050 | 931 |
-| 15 | `aerial_work_platform` [A4](#標註示例) | **高空作業平台**<br>以升降平台或吊籃承載作業人員。 | 1,287 | 263 | 1,550 | 1,234 |
-| 16 | `piling_rig` [D3](#大型施工機具) | **打樁機**<br>以樁架、導桿等進行樁基施工。 | 434 | 100 | 534 | 447 |
-| 17 | `dump_truck` [A2](#標註示例) | **傾卸卡車**<br>配有可傾卸車斗，常用於運送土石。 | 2,947 | 1,240 | 4,187 | 2,090 |
-| 18 | `concrete_mixer_truck` [B3](#道路與土木施工) | **混凝土攪拌車**<br>以旋轉攪拌筒載運混凝土。 | 907 | 354 | 1,261 | 1,010 |
-| 19 | `concrete_pump_truck` [B3](#道路與土木施工) | **混凝土泵浦車**<br>以泵送設備及管線澆置混凝土。 | 433 | 85 | 518 | 447 |
-| 20 | `flatbed_truck` [E1](#運輸與救援車輛) | **平台貨車**<br>開放式貨床，可載運長件或機具。 | 656 | 210 | 866 | 736 |
-| 21 | `box_truck` [D4](#大型施工機具) | **廂式貨車**<br>駕駛室後方有封閉式貨箱。 | 731 | 159 | 890 | 752 |
-| 22 | `semi_trailer` [E2](#運輸與救援車輛) | **半拖車**<br>牽引車與半掛車連接成運輸車組。 | 860 | 182 | 1,042 | 826 |
-| 23 | `fire_truck` [E3](#運輸與救援車輛) | **消防車**<br>配有消防救援設備的專用車輛。 | 684 | 130 | 814 | 644 |
-| 24 | `pickup_truck` [E4](#運輸與救援車輛) | **皮卡車**<br>駕駛室後方有開放式貨斗的小型車。 | 1,210 | 259 | 1,469 | 1,201 |
-| 25 | `van` [F4](#道路交通) | **廂型車**<br>駕駛室與乘員或載貨空間連成一體。 | 2,141 | 408 | 2,549 | 1,725 |
-| 26 | `car` [E4](#運輸與救援車輛) | **小客車**<br>一般乘用汽車。 | 10,079 | 2,455 | 12,534 | 4,123 |
-| 27 | `bus` [F1](#道路交通) | **巴士**<br>公車、客運等大型載客車輛。 | 1,100 | 238 | 1,338 | 904 |
-| 28 | `motorcycle` [F2](#道路交通) | **機車**<br>機動二輪車，騎士另以人員標註。 | 1,539 | 517 | 2,056 | 868 |
-| 29 | `bicycle` [C3](#人員與防護裝備) | **自行車**<br>框住車體，騎士另以人員標註。 | 1,584 | 288 | 1,872 | 928 |
-| 30 | `utility_pole` [C1](#人員與防護裝備) | **電線桿**<br>支撐架空電力或通訊線路的桿體。 | 3,972 | 927 | 4,899 | 2,387 |
+| 0 | `person` [A1](#annotated-examples) | **Person**<br>Full body or visible part, including bystanders and children. | 32,471 | 7,801 | 40,272 | 10,893 |
+| 1 | `helmet` [A1](#annotated-examples) | **Helmet**<br>Hard hats, motorcycle helmets and cycle helmets. | 7,994 | 2,089 | 10,083 | 4,027 |
+| 2 | `no_helmet` [C2](#people-and-protective-equipment) | **No helmet**<br>Head clearly visible without a helmet. | 15,512 | 3,517 | 19,029 | 5,891 |
+| 3 | `safety_vest` [A1](#annotated-examples) | **High-visibility vest or harness**<br>Includes separate yellow shoulder straps and fall-arrest harnesses. | 7,706 | 2,112 | 9,818 | 4,089 |
+| 4 | `no_safety_vest` [C3](#people-and-protective-equipment) | **No safety vest**<br>Torso clearly visible without a vest or harness. | 16,356 | 3,634 | 19,990 | 6,677 |
+| 5 | `mask` [C1](#people-and-protective-equipment) | **Face mask**<br>Visible mask, including one set aside. | 1,039 | 345 | 1,384 | 644 |
+| 6 | `no_mask` [A3](#annotated-examples) | **No face mask**<br>Face clearly visible without a mask. | 7,999 | 1,964 | 9,963 | 4,620 |
+| 7 | `safety_cone` [B4](#roadworks-and-civil-engineering) | **Traffic cone**<br>Conical warning marker, often in rows along a road. | 7,364 | 3,161 | 10,525 | 1,536 |
+| 8 | `excavator` [A2](#annotated-examples) | **Excavator**<br>A boom, dipper arm and bucket dig or load material. | 2,896 | 1,142 | 4,038 | 2,972 |
+| 9 | `bulldozer` [B2](#roadworks-and-civil-engineering) | **Bulldozer**<br>A broad front blade pushes earth and rubble. | 474 | 124 | 598 | 513 |
+| 10 | `loader` [D1](#heavy-machinery) | **Loader**<br>A large front bucket scoops up and loads material. | 1,278 | 293 | 1,571 | 1,348 |
+| 11 | `road_roller` [D2](#heavy-machinery) | **Road roller**<br>Steel drums or tyres compact the road surface. | 510 | 130 | 640 | 530 |
+| 12 | `asphalt_paver` [B1](#roadworks-and-civil-engineering) | **Asphalt paver**<br>Spreads and levels asphalt. | 167 | 34 | 201 | 188 |
+| 13 | `crane` [D3](#heavy-machinery) | **Crane**<br>A jib or tower supports the lifting of loads. | 1,849 | 473 | 2,322 | 1,490 |
+| 14 | `forklift` [A3](#annotated-examples) | **Forklift truck**<br>Forks and a mast lift and move loads. | 898 | 152 | 1,050 | 931 |
+| 15 | `aerial_work_platform` [A4](#annotated-examples) | **Aerial work platform**<br>A raised platform or basket carries people. | 1,287 | 263 | 1,550 | 1,234 |
+| 16 | `piling_rig` [D3](#heavy-machinery) | **Piling rig**<br>A mast guides the equipment used for foundation piles. | 434 | 100 | 534 | 447 |
+| 17 | `dump_truck` [A2](#annotated-examples) | **Tipper lorry**<br>A tipping body discharges loads such as soil or gravel. | 2,947 | 1,240 | 4,187 | 2,090 |
+| 18 | `concrete_mixer_truck` [B3](#roadworks-and-civil-engineering) | **Concrete mixer lorry**<br>A rotating drum mixes and transports concrete. | 907 | 354 | 1,261 | 1,010 |
+| 19 | `concrete_pump_truck` [B3](#roadworks-and-civil-engineering) | **Concrete pump lorry**<br>A pump and pipework deliver concrete. | 433 | 85 | 518 | 447 |
+| 20 | `flatbed_truck` [E1](#transport-and-emergency-vehicles) | **Flatbed lorry**<br>Open load bed for long items or equipment. | 656 | 210 | 866 | 736 |
+| 21 | `box_truck` [D4](#heavy-machinery) | **Box lorry**<br>Separate enclosed cargo box behind the cab. | 731 | 159 | 890 | 752 |
+| 22 | `semi_trailer` [E2](#transport-and-emergency-vehicles) | **Articulated lorry**<br>Tractor unit coupled to a semi-trailer. | 860 | 182 | 1,042 | 826 |
+| 23 | `fire_truck` [E3](#transport-and-emergency-vehicles) | **Fire engine**<br>Specialist vehicle carrying firefighting or rescue equipment. | 684 | 130 | 814 | 644 |
+| 24 | `pickup_truck` [E4](#transport-and-emergency-vehicles) | **Pick-up**<br>Small vehicle with an open load bed behind the cab. | 1,210 | 259 | 1,469 | 1,201 |
+| 25 | `van` [F4](#road-traffic) | **Van**<br>Cab and load space form a continuous body. | 2,141 | 408 | 2,549 | 1,725 |
+| 26 | `car` [E4](#transport-and-emergency-vehicles) | **Car**<br>Standard passenger car. | 10,079 | 2,455 | 12,534 | 4,123 |
+| 27 | `bus` [F1](#road-traffic) | **Bus**<br>Large passenger vehicle, including buses and coaches. | 1,100 | 238 | 1,338 | 904 |
+| 28 | `motorcycle` [F2](#road-traffic) | **Motorcycle**<br>Powered two-wheeler. The rider has a separate person box. | 1,539 | 517 | 2,056 | 868 |
+| 29 | `bicycle` [C3](#people-and-protective-equipment) | **Bicycle**<br>The bicycle and rider have separate boxes. | 1,584 | 288 | 1,872 | 928 |
+| 30 | `utility_pole` [C1](#people-and-protective-equipment) | **Utility pole**<br>Supports overhead power or telecommunications lines. | 3,972 | 927 | 4,899 | 2,387 |
 
-## 標註欄位與屬性
+## Annotation format
 
-每行表示一個與影像座標軸平行的矩形框，欄位順序為 `class_id x_center y_center width height`。[A1](#標註示例) 的三行標註依序對應人員、安全帽與防墜肩帶。
+Each line describes one axis-aligned bounding box in the order `class_id x_center y_center width height`. These three lines from [A1](#annotated-examples) describe the person, helmet and harness straps respectively.
 
 ```text
 0 0.64189000 0.50780000 0.56796000 0.98132000
@@ -138,187 +142,187 @@ ID 順序與 `data.yaml` 一致。**訓練、驗證、合計** 計算標註框�
 3 0.64181818 0.65027322 0.30181818 0.69945355
 ```
 
-原點在左上角，水平與垂直數值分別按原圖寬、高正規化。以第二行的安全帽（ID 1）為例，原圖為 275 × 183 px。
+The origin is at the top left. Horizontal values are normalised by image width and vertical values by image height. Take the helmet on the second line (ID 1) in the original 275 × 183 px image.
 
-- **中心點**　`x_center × 圖寬`、`y_center × 圖高` 換算後約為 (175.5, 25.2) px。
-- **寬與高**　`width × 圖寬`、`height × 圖高` 換算後約為 43.1 × 37.4 px。
-- **兩個角點**　中心座標各減、加一半框寬與框高，可得左上角 (154, 6) 與右下角 (197, 44)。
+- **Centre** — Multiply `x_center` by the image width and `y_center` by its height to get approximately (175.5, 25.2) px.
+- **Size** — Multiply `width` and `height` by the corresponding image dimensions to get approximately 43.1 × 37.4 px.
+- **Corners** — Subtract and add half the box dimensions to the centre coordinates. The top left is (154, 6) and the bottom right is (197, 44).
 
-### 穿戴屬性
+### Protective equipment
 
-- `helmet` 包含工地、機車與自行車用安全帽。`no_helmet` 框住確認未戴帽的頭部。
-- `safety_vest` 包含背心、獨立安全肩帶與防墜安全帶。`no_safety_vest` 框住確認未穿戴的軀幹。
-- `mask` 框住口罩本體。`no_mask` 框住確認未戴口罩的臉部。
+- `helmet` covers hard hats and motorcycle and cycle helmets. `no_helmet` marks a head clearly visible without one.
+- `safety_vest` includes vests, separate safety straps and fall-arrest harnesses. `no_safety_vest` marks a torso clearly visible without this equipment.
+- `mask` marks the mask itself. `no_mask` marks a face clearly visible without a mask.
 
-手持、懸掛或獨立放置的裝備都可能有框。遠景、遮擋或畫面邊緣若看不清楚，穿戴狀態應保留為「未知」。
+Equipment may have a box even when someone is carrying it or it is hanging up or lying nearby. If distance, occlusion or cropping makes it unclear whether someone is wearing it, record the status as unknown.
 
-> **判讀限制**　標註只記錄類別與位置，沒有記錄人物身分、職務、動作、遮擋程度、裝備歸屬或合規狀態。估計穿戴率前需先配對人員和裝備，直接用安全帽框數除以人員框數會失真。
+> **Interpretation** — Labels record class and position only. They omit identity, role, action, degree of occlusion, who owns the equipment and compliance. Match each person to their equipment before estimating usage. Dividing helmet boxes by person boxes gives a misleading rate.
 
-## 分布分析
+## Dataset statistics
 
-[單頁統計圖 PDF](reports/dataset-statistics.pdf) · [三頁統計報告 PDF](reports/dataset-report.pdf) · [逐類數據 CSV](metadata/classes.csv) · [共現張數 CSV](metadata/cooccurrence.csv)
+[One-page overview (PDF)](reports/dataset-statistics.pdf) · [Three-page report (PDF)](reports/dataset-report.pdf) · [Class data (CSV)](metadata/classes.csv) · [Co-occurrence counts (CSV)](metadata/cooccurrence.csv)
 
-### 七區統計總圖
+### Seven-panel overview
 
-![工地危害偵測資料集統計。依序為各類框數與出現張數、訓練與驗證框數、每圖框數與類別數、相對面積、解析度、資料集規模、整體與各類框中心分布](charts/dataset-statistics.png)
+![Detect statistics by class and split, boxes and classes per image, relative area, resolution, dataset size and box centres](charts/dataset-statistics.png)
 
-**(a–b) 類別與分割**　人員有 40,272 框，占全部框的 23.71%，約為瀝青鋪築機 201 框的 200 倍。驗證集有 7,801 個人員框，瀝青鋪築機只有 34 框，後者每一個案例就占該類驗證目標的 2.94%。兩圖的橫軸是類別 ID，縱軸採對數刻度。
+**(a–b) Classes and splits** — People account for 40,272 boxes (23.71%), about 200 times the 201 asphalt paver boxes. The validation set has 7,801 person boxes and just 34 paver boxes. Each paver represents 2.94% of that class’s validation targets. Both plots show class IDs on the horizontal axis and counts on a logarithmic vertical scale.
 
-**(c–d) 標註密度與面積**　平均每張 8.79 框，中位數 5，第 95 百分位 30，最多 764 框。標註框面積的中位數為原圖的 0.315%。共有 113,774 框小於原圖面積的 1%，占 66.98%。
+**(c–d) Density and area** — Images average 8.79 boxes, with a median of 5, a 95th percentile of 30 and a maximum of 764. The median box covers 0.315% of the image. In total, 113,774 boxes (66.98%) cover less than 1%.
 
-**(e–f) 解析度與規模**　原圖有 3,824 種寬高組合，最常見的是 1280 × 720（2,271 張）、960 × 720（1,319 張）和 1080 × 1080（1,241 張）。圖 (f) 的橘點表示本資料集。
+**(e–f) Resolution and scale** — The 3,824 image sizes include 1280 × 720 (2,271 images), 960 × 720 (1,319) and 1080 × 1080 (1,241), the three most common. The orange dot in (f) marks this dataset.
 
-**(g) 物件位置**　畫面左右兩側各取 20% 的寬度，56.67% 的小客車框中心落在這兩個區域，挖掘機則為 21.87%。大圖合併所有類別，小圖各自按峰值著色。上方與右側曲線分別代表水平與垂直分布。
+**(g) Object positions** — The two outer strips, each 20% of the image width, contain 56.67% of car box centres and 21.87% of excavator box centres in total. The large map combines all classes. Each smaller map uses its own peak for the colour scale. Curves above and to the right show horizontal and vertical distributions respectively.
 
 <details>
-<summary>統計方法、分布明細與外部資料集比較範圍</summary>
+<summary>Methods, distributions and comparisons with other datasets</summary>
 
-- 訓練集與驗證集平均每張分別有 8.74 框與 9.00 框，中位數均為 5。統計涵蓋全部影像，包括空標註。
-- 2,889 張影像只有一個框（14.95%），3,686 張只含單一類別（19.07%）。圖 (c) 最右點合併所有超過 20 的值，共 1,853 張有超過 20 個框，其中 329 張至少有 51 個框。
-- 框面積比例為正規化的 `width × height`。圖 (d) 各區間包含上界，149,779 框占原圖面積的 10% 以下（88.18%）。
-- 圖 (e) 把原始寬高分成 48 × 48 格，每張計一次。橫式 14,876 張，正方形 2,516 張，直式 1,933 張。
-- 圖 (g) 每框取一個中心點，投到 100 × 100 網格，以標準差 4 格的高斯核平滑。左右兩側定義為 `x_center < 0.2` 或 `x_center ≥ 0.8`。
+- Training and validation images average 8.74 and 9.00 boxes respectively. Both medians are 5. Counts include images with empty label files.
+- Exactly 2,889 images have one box (14.95%) and 3,686 contain a single class (19.07%). The last point in (c) groups all 1,853 images with more than 20 boxes, including 329 with at least 51.
+- In (d), relative area is normalised `width × height`. Each interval includes its upper bound. In all, 149,779 boxes (88.18%) cover at most 10% of the image.
+- Panel (e) counts each image once on a 48 × 48 grid of widths and heights. There are 14,876 landscape, 2,516 square and 1,933 portrait images.
+- Panel (g) places each box centre on a 100 × 100 grid and applies Gaussian smoothing with a standard deviation of 4 cells. The side strips are `x_center < 0.2` and `x_center ≥ 0.8`.
 
-圖 (f) 的雙對數座標比較影像數與物件數。各資料集的標註對象及分割不同，以下數字只用來比較規模。
+Panel (f) compares image and object counts on logarithmic axes. The datasets use different splits and annotation targets, so the figures only indicate scale.
 
-- [PASCAL VOC 2007](https://www.robots.ox.ac.uk/~vgg/projects/pascal/VOC/voc2007/index.html) 全集含 9,963 張影像、24,640 個標註物件。
-- [CrowdHuman](https://www.crowdhuman.org/) 的訓練與驗證集合計 19,370 張影像，約 470,000 個人員實例，每人計一次。
-- [Open Images V7 表 2](https://storage.googleapis.com/openimages/web/factsfigures_v7.html) 的訓練、驗證與測試集合計 1,910,098 張有框標註的影像、15,851,536 個標註框。
+- [PASCAL VOC 2007](https://www.robots.ox.ac.uk/`vgg/projects/pascal/VOC/voc2007/index.html) contains 9,963 images and 24,640 annotated objects across all splits.
+- [CrowdHuman](https://www.crowdhuman.org/) has 19,370 training and validation images with about 470,000 people, counting each instance once.
+- [Open Images V7, Table 2](https://storage.googleapis.com/openimages/web/factsfigures_v7.html) lists 1,910,098 images with boxes and 15,851,536 boxes across training, validation and test sets.
 
 </details>
 
-### 各類影像張數與物件大小
+### Image counts and object sizes by class
 
-![31 類各自的訓練和驗證影像張數、框數占比、面積中位數及面積低於原圖 1% 的框所占比例](charts/class-metrics.png)
+![Training and validation images, share of boxes, median area and proportion below 1% of image area for all 31 classes](charts/class-metrics.png)
 
-**安全帽與交通錐的框數接近，出現張數相差 2,491 張。** 交通錐的 10,525 框集中在 1,536 張圖，平均每張含交通錐的影像有 6.85 個。安全帽的 10,083 框分布在 4,027 張圖，平均每張有 2.50 個。
+**Helmet and cone box counts are similar, yet helmets appear in 2,491 more images.** The 10,525 cones appear in 1,536 images, averaging 6.85 per image containing cones. The 10,083 helmets appear in 4,027 images, averaging 2.50 per image containing helmets.
 
-驗證集的 373 張交通錐影像共有 3,161 框，占該類全部框的 30.03%。瀝青鋪築機在驗證集的 34 張圖各有 1 框，占該類全部框的 16.92%。評估稀有類別時，建議同時報告驗證影像數與框數。
+The 373 validation images with cones contain 3,161 cone boxes (30.03% of the class total). Each of the 34 validation images with pavers contains one paver. Together they account for 16.92% of all paver boxes. Report both validation images and boxes when assessing rare classes.
 
-交通錐的框面積中位數占原圖 0.059%，瀝青鋪築機則為 47.67%。若保持長寬比，把長邊縮放至 640 px 且不裁切，框的短邊中位數分別為交通錐 8.56 px、安全帽 15.30 px、挖掘機 136.89 px、瀝青鋪築機 318.65 px。
+The median box covers 0.059% of the image for cones and 47.67% for pavers. Resize the longer image side to 640 px, keeping the aspect ratio and avoiding cropping. The median shorter side of the box then measures 8.56 px for cones, 15.30 px for helmets, 136.89 px for excavators and 318.65 px for pavers.
 
 <details>
-<summary>查看五組物件的影像張數與小框比例</summary>
+<summary>Image counts and small boxes across five groups</summary>
 
-**11,659 張影像** 同時包含至少兩組物件。影像張數在各組內去重，不能跨組加總。「小框」指面積小於原圖 1% 的標註框。道路設施的小框比例最高，施工機具最低。
+**11,659 images** contain at least two groups. Each image counts once within a group, so group totals overlap. Small boxes cover less than 1% of an image. Roadside infrastructure has the highest proportion of small boxes and machinery the lowest.
 
-- **人員與個人防護裝備**（ID 0–6，共 7 類）出現在 11,023 張影像中，共 110,539 框，占全部框 65.08%，小框占組內 75.65%。
-- **工地與道路設施**（ID 7、30，共 2 類）出現在 3,710 張影像中，共 15,424 框，占全部框 9.08%，小框占組內 85.91%。
-- **施工機具**（ID 8–16，共 9 類）出現在 8,081 張影像中，共 12,504 框，占全部框 7.36%，小框占組內 14.37%。
-- **工程與運輸車輛**（ID 17–24，共 8 類）出現在 6,666 張影像中，共 11,047 框，占全部框 6.50%，小框占組內 24.29%。
-- **一般交通工具**（ID 25–29，共 5 類）出現在 6,383 張影像中，共 20,349 框，占全部框 11.98%，小框占組內 61.05%。
+- **People and personal protective equipment** (IDs 0–6, 7 classes) appear in 11,023 images. Of 110,539 boxes (65.08% of all boxes), 75.65% are small.
+- **Site and roadside infrastructure** (IDs 7 and 30, 2 classes) appears in 3,710 images. Of 15,424 boxes (9.08% of all boxes), 85.91% are small.
+- **Construction machinery** (IDs 8–16, 9 classes) appears in 8,081 images. Of 12,504 boxes (7.36% of all boxes), 14.37% are small.
+- **Construction and transport vehicles** (IDs 17–24, 8 classes) appear in 6,666 images. Of 11,047 boxes (6.50% of all boxes), 24.29% are small.
+- **General road vehicles** (IDs 25–29, 5 classes) appear in 6,383 images. Of 20,349 boxes (11.98% of all boxes), 61.05% are small.
 
 </details>
 
-### 類別共現
+### Class co-occurrence
 
-同一張影像中，即使多台挖掘機與多輛傾卸卡車一起出現，這對類別也只計一次。點選圖表可放大查看各組合。
+An image counts once per pair of classes, even if it contains several excavators and several tippers. Select the chart to enlarge it.
 
-![31 類共現矩陣。數字為同圖張數，底色以該列影像數為分母。橘框為挖掘機與傾卸卡車。](charts/cooccurrence-counts.png)
+![Matrix of 31 classes showing shared image counts, with colours relative to the row total and orange outlines for excavators and tippers](charts/cooccurrence-counts.png)
 
-橘框的張數相同，底色卻不同。從 2,972 張挖掘機影像來看，約一半也有傾卸卡車。從 2,090 張傾卸卡車影像來看，約四分之三也有挖掘機。
+The orange cells have equal counts but different colours. Roughly half the 2,972 excavator images also show a tipper. Around three quarters of the 2,090 tipper images also show an excavator.
 
-另有 745 張影像同時出現安全帽與未戴帽的頭部，866 張同時出現安全背心類裝備與未穿背心的軀幹。這些組合可能來自多人場景或獨立放置的裝備，無法單憑共現判定個人的穿戴狀態。
+Another 745 images show both a helmet and an uncovered head, and 866 show both a safety vest or harness and an unprotected torso. Scenes can contain several people or loose equipment. Co-occurrence alone cannot tell you what a particular person is wearing.
 
-## 標註圖集
+## Annotation gallery
 
-連同[頁首 A 組](#標註示例)，共 24 張驗證影像、111 個標註框，涵蓋全部 31 類。色塊數字是類別 ID，`×` 後是該圖的同類框數。
+Including [group A](#annotated-examples), the gallery covers all 31 classes in 24 validation images with 111 boxes. Each coloured tag gives the class ID. The number after `×` counts boxes of that class in the image.
 
-[B 道路與土木施工](#道路與土木施工) · [C 人員與防護裝備](#人員與防護裝備) · [D 大型施工機具](#大型施工機具) · [E 運輸與救援車輛](#運輸與救援車輛) · [F 道路交通](#道路交通)
+[B Roadworks and civil engineering](#roadworks-and-civil-engineering) · [C People and protective equipment](#people-and-protective-equipment) · [D Heavy machinery](#heavy-machinery) · [E Transport and emergency vehicles](#transport-and-emergency-vehicles) · [F Road traffic](#road-traffic)
 
-### 道路與土木施工
+### Roadworks and civil engineering
 
-![瀝青鋪築機、成排推土機、混凝土攪拌車與泵浦車、施工便道交通錐](examples/example-b.jpg)
+![Asphalt paver, row of bulldozers, concrete mixer and pump lorries, and cones on an access road](examples/example-b.jpg)
 
-**B1** 的交通錐貼近畫面右緣。**B2** 可看到 5 台推土機的前鏟。**B3** 可從攪拌筒和泵送設備分辨兩種混凝土車。**B4** 的 7 個交通錐沿路延伸，遠處的框明顯變小。
+In **B1**, a cone sits near the right edge. **B2** shows the blades of 5 bulldozers. In **B3**, use the drum and pumping equipment to distinguish the concrete lorries. The boxes around the 7 cones in **B4** shrink with distance along the road.
 
-### 人員與防護裝備
+### People and protective equipment
 
-![電線桿旁高空作業、堆高機駕駛、單車騎士與安全帽近景](examples/example-c.jpg)
+![Work at height beside a utility pole, forklift driver, cyclist and helmet close-up](examples/example-c.jpg)
 
-**C1** 的電線桿旁有兩個人員框和兩個口罩框。**C2** 對未戴安全帽的頭部另標一框。**C3** 的自行車安全帽屬於 `helmet`。**C4** 只看得到人員上半身。
+**C1** shows two person boxes and two mask boxes beside a utility pole. In **C2**, the uncovered head has its own box. The cycle helmet in **C3** belongs to `helmet`. Only the upper body is visible in **C4**.
 
-### 大型施工機具
+### Heavy machinery
 
-![裝載機、壓路機、打樁機與起重機](examples/example-d.jpg)
+![Loader, road roller, piling rig and crane](examples/example-d.jpg)
 
-**D1** 的裝載機前端有大型鏟斗，與 B2 的寬推土鏟不同。**D2** 的壓路機和駕駛各有自己的框。**D3、D4** 可比較打樁機的樁架與起重機的吊臂。全資料集有 4,589 張影像同時標出人員與施工機具。
+Compare the loader’s large bucket in **D1** with the wide blades in B2. The roller and driver in **D2** have separate boxes. Compare the piling mast in **D3** with the crane jib in **D4**. Across the dataset, 4,589 images show both people and construction machinery.
 
-### 運輸與救援車輛
+### Transport and emergency vehicles
 
-![平台貨車、半拖車、消防車與皮卡車](examples/example-e.jpg)
+![Flatbed lorry, articulated lorry, fire engine and pick-up](examples/example-e.jpg)
 
-**E1** 分開標出平台貨車、吊臂與堆高機。**E2** 的半拖車旁有巴士及小客車。**E3** 有 3 台消防車。**E4** 可對照皮卡車的開放式貨斗和一般小客車的車身。
+**E1** separates the flatbed lorry, crane jib and forklift. **E2** shows a bus and cars beside the articulated lorry. There are 3 fire engines in **E3**. In **E4**, compare the pick-up’s open load bed with the body of a car.
 
-### 道路交通
+### Road traffic
 
-![巴士、機車展示、賽道騎士與廂型車](examples/example-f.jpg)
+![Bus, motorcycles on display, rider on a circuit and van](examples/example-f.jpg)
 
-**F1** 的人員框位於巴士車窗內。**F2** 有 4 個機車框，**F3** 另標騎士與裝備。**F4** 同時出現廂型車、小客車及電線桿。全資料集有 4,123 張影像含小客車，平均每張有 3.04 輛。
+The person box in **F1** lies within the bus window. **F2** shows 4 motorcycle boxes. **F3** labels the rider and equipment separately. **F4** includes a van, a car and a utility pole. Across the dataset, the 4,123 images containing cars average 3.04 cars each.
 
 <details>
-<summary>查閱 A1–F4 的 24 筆原始檔名、影像尺寸與框數</summary>
+<summary>Original file names, dimensions and box counts for the 24 images A1–F4</summary>
 
-在 `images/val/` 以檔名搜尋原圖，將副檔名換成 `.txt` 即可在 `labels/val/` 找到標註。點選圖號可回到對應的畫面。
+Find each original in `images/val/`. Replace the extension with `.txt` to find its labels in `labels/val/`. Select an image reference to return to its panel.
 
-| 圖號 | 驗證集原圖檔名 | 尺寸（px） | 框數 |
+| Ref. | Validation image file | Size (px) | Boxes |
 |---|---|---:|---:|
-| [A1](#標註示例) | `c391b9427a1e9a5dbc742cd440c5395c_18471.jpg` | 275 × 183 | 3 |
-| [A2](#標註示例) | `07b40834be78a32162400aafc1ba9c0a_15571.jpg` | 1280 × 720 | 2 |
-| [A3](#標註示例) | `fef653dc615b5e7fe2aae993cc19ea53_19311.jpg` | 960 × 568 | 5 |
-| [A4](#標註示例) | `fb30d141787c60bb2f932f6141064666_19245.jpg` | 1920 × 1080 | 4 |
-| [B1](#道路與土木施工) | `524d330bd66b12c875cbfea8a127a05d_16743.jpg` | 960 × 632 | 2 |
-| [B2](#道路與土木施工) | `d80b04d0a3878d9b8d53bcaecbb5da23_18775.jpg` | 960 × 634 | 5 |
-| [B3](#道路與土木施工) | `dc574d81361fa1da1ec1acdfffc8374a_18838.jpg` | 1576 × 1141 | 2 |
-| [B4](#道路與土木施工) | `501c31a1ac087ece2d0416f1faedb870_16699.jpg` | 1366 × 768 | 14 |
-| [C1](#人員與防護裝備) | `a5cea37a9dc79978c24171460ef30823_18042.jpg` | 1920 × 1080 | 10 |
-| [C2](#人員與防護裝備) | `5f447b59f78119642143522f878a72dd_16915.jpg` | 1024 × 680 | 4 |
-| [C3](#人員與防護裝備) | `29d7243d50d663577a7f9bf42dbc2eac_16116.jpg` | 1024 × 791 | 5 |
-| [C4](#人員與防護裝備) | `d6fed01827dd8dc08f312957169f4091_18757.jpg` | 1604 × 902 | 4 |
-| [D1](#大型施工機具) | `5ae6151b14ced48347f953f987868e32_16852.jpg` | 960 × 540 | 4 |
-| [D2](#大型施工機具) | `3c4866b8db31f15cf6766c0c361355ec_16412.jpg` | 1024 × 681 | 5 |
-| [D3](#大型施工機具) | `26960fa53eb8cea0f3d85abc7698eb6c_16067.jpg` | 960 × 720 | 4 |
-| [D4](#大型施工機具) | `fecf61966587559bf89add8ad355a91b_19305.jpg` | 960 × 719 | 3 |
-| [E1](#運輸與救援車輛) | `56fa17c9b0d078bf1d8a6adf8e5059eb_16800.jpg` | 1024 × 576 | 5 |
-| [E2](#運輸與救援車輛) | `f0f873b727b167db8c454037dd767f21_19113.jpg` | 1023 × 684 | 4 |
-| [E3](#運輸與救援車輛) | `fbea783caba0d638ca81b3b080940e60_19256.jpg` | 1024 × 683 | 5 |
-| [E4](#運輸與救援車輛) | `302d707b7caee951d7f3a9c6e5ac9519_16207.jpg` | 960 × 720 | 4 |
-| [F1](#道路交通) | `9630ed9471f627fb1400cc495042765d_17775.jpg` | 1024 × 577 | 5 |
-| [F2](#道路交通) | `73696c1d0a268581f4b8145431624641_17222.jpg` | 960 × 720 | 4 |
-| [F3](#道路交通) | `cbf8ca22fab786abf8039849dccbfeea_18597.jpg` | 960 × 637 | 4 |
-| [F4](#道路交通) | `6c80536b752305408ed8474b11247d4d_17115.jpg` | 1024 × 602 | 4 |
+| [A1](#annotated-examples) | `c391b9427a1e9a5dbc742cd440c5395c_18471.jpg` | 275 × 183 | 3 |
+| [A2](#annotated-examples) | `07b40834be78a32162400aafc1ba9c0a_15571.jpg` | 1280 × 720 | 2 |
+| [A3](#annotated-examples) | `fef653dc615b5e7fe2aae993cc19ea53_19311.jpg` | 960 × 568 | 5 |
+| [A4](#annotated-examples) | `fb30d141787c60bb2f932f6141064666_19245.jpg` | 1920 × 1080 | 4 |
+| [B1](#roadworks-and-civil-engineering) | `524d330bd66b12c875cbfea8a127a05d_16743.jpg` | 960 × 632 | 2 |
+| [B2](#roadworks-and-civil-engineering) | `d80b04d0a3878d9b8d53bcaecbb5da23_18775.jpg` | 960 × 634 | 5 |
+| [B3](#roadworks-and-civil-engineering) | `dc574d81361fa1da1ec1acdfffc8374a_18838.jpg` | 1576 × 1141 | 2 |
+| [B4](#roadworks-and-civil-engineering) | `501c31a1ac087ece2d0416f1faedb870_16699.jpg` | 1366 × 768 | 14 |
+| [C1](#people-and-protective-equipment) | `a5cea37a9dc79978c24171460ef30823_18042.jpg` | 1920 × 1080 | 10 |
+| [C2](#people-and-protective-equipment) | `5f447b59f78119642143522f878a72dd_16915.jpg` | 1024 × 680 | 4 |
+| [C3](#people-and-protective-equipment) | `29d7243d50d663577a7f9bf42dbc2eac_16116.jpg` | 1024 × 791 | 5 |
+| [C4](#people-and-protective-equipment) | `d6fed01827dd8dc08f312957169f4091_18757.jpg` | 1604 × 902 | 4 |
+| [D1](#heavy-machinery) | `5ae6151b14ced48347f953f987868e32_16852.jpg` | 960 × 540 | 4 |
+| [D2](#heavy-machinery) | `3c4866b8db31f15cf6766c0c361355ec_16412.jpg` | 1024 × 681 | 5 |
+| [D3](#heavy-machinery) | `26960fa53eb8cea0f3d85abc7698eb6c_16067.jpg` | 960 × 720 | 4 |
+| [D4](#heavy-machinery) | `fecf61966587559bf89add8ad355a91b_19305.jpg` | 960 × 719 | 3 |
+| [E1](#transport-and-emergency-vehicles) | `56fa17c9b0d078bf1d8a6adf8e5059eb_16800.jpg` | 1024 × 576 | 5 |
+| [E2](#transport-and-emergency-vehicles) | `f0f873b727b167db8c454037dd767f21_19113.jpg` | 1023 × 684 | 4 |
+| [E3](#transport-and-emergency-vehicles) | `fbea783caba0d638ca81b3b080940e60_19256.jpg` | 1024 × 683 | 5 |
+| [E4](#transport-and-emergency-vehicles) | `302d707b7caee951d7f3a9c6e5ac9519_16207.jpg` | 960 × 720 | 4 |
+| [F1](#road-traffic) | `9630ed9471f627fb1400cc495042765d_17775.jpg` | 1024 × 577 | 5 |
+| [F2](#road-traffic) | `73696c1d0a268581f4b8145431624641_17222.jpg` | 960 × 720 | 4 |
+| [F3](#road-traffic) | `cbf8ca22fab786abf8039849dccbfeea_18597.jpg` | 960 × 637 | 4 |
+| [F4](#road-traffic) | `6c80536b752305408ed8474b11247d4d_17115.jpg` | 1024 × 602 | 4 |
 
 </details>
 
-## 資料品質與限制
+## Data quality and limitations
 
-- **配對與邊界**　已檢查 19,325 組影像和標註檔。所有類別 ID 均在 0–30，寬高為正，框的邊界均落在影像範圍內（浮點容差 `0.00001`）。同張圖內未見五個欄位完全相同的重複框。
-- **空標註**　訓練集 923 張、驗證集 202 張，共 1,125 張影像沒有標註框。可能是背景，也可能漏標，建議抽查後再當作負樣本。
-- **影像重複**　全部 JPEG 的 SHA-256 值互異。重新壓縮、裁切或連續拍攝的相似場景仍可能跨分割出現。類別和框的位置是否正確，仍需人工檢視。
-- **跨任務重疊**　本版與[姿態估計資料集](https://github.com/yihong1120/CHD-Pose-Dataset)共用 19,325 張影像。Detect 訓練集與 Pose 驗證集重疊 3,081 張，Pose 訓練集與 Detect 驗證集重疊 3,077 張。跨任務預訓練時，請先統一分割，或另備未參與訓練的測試集。
+- **File pairs and bounds** — Checks covered all 19,325 image and label pairs. Class IDs range from 0 to 30. All widths and heights are positive and boxes lie within the image, allowing a floating-point tolerance of `0.00001`. No two boxes in the same image match in all five fields.
+- **Empty labels** — The 1,125 images without boxes comprise 923 training and 202 validation images. Some may show only background, others may lack annotations. Inspect a sample before using them as negatives.
+- **Duplicate images** — All JPEG files have distinct SHA-256 hashes. Similar scenes from bursts, crops or recompression may still span both splits. Class assignments and box positions still need visual review.
+- **Overlap between tasks** — This release shares all 19,325 images with the [Pose dataset](https://github.com/yihong1120/CHD-Pose-Dataset). Detect training and Pose validation share 3,081 images. Pose training and Detect validation share 3,077. Before pre-training on the other task, align the splits or reserve a separate test set unseen during training.
 
-## 來源與授權
+## Sources and licence
 
-早期由代理程式搜尋公開資料集，團隊在本機獨立彙整影像、統一類別並修訂標註。影像涵蓋施工現場、道路交通及教學宣傳場景，人物包含非工人與兒童。本頁統計使用本機 JPEG 和配對的文字標註。
+Software agents initially searched public datasets. The team assembled the images locally, standardised the classes and revised the annotations. Scenes include construction sites, road traffic and educational or promotional material. People include children and others who are not workers. The statistics use the local JPEG files and their matching text labels.
 
-目前可追溯至本機檔名與資料分割。JPEG 的 EXIF 沒有提供可用的相機廠牌、機型、作者、版權或 GPS 紀錄。各上游資料集的名稱、版本、網址、逐張作者與授權仍待核對。
+Records currently identify local file names and splits. The JPEG EXIF data provides no usable camera make, model, author, copyright or GPS information. The names, versions and URLs of source datasets, individual image credits and licences still need verification.
 
-### 開放授權
+### Open licence
 
-團隊有權授權的原創內容採用 **[創用 CC 姓名標示 4.0 國際（CC BY 4.0）](LICENSE)**。適用範圍包括本儲存庫及下載包中的文件、偵測標註、類別定義、統計圖表及報告。
+The team releases its original material under **[Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE)** wherever it holds the necessary rights. This covers eligible documentation, detection annotations, class definitions, charts and reports in the repository and download.
 
-你可以分享、修改及商業使用這些內容。分享原作或改作時，請註明作者與來源、附上[授權連結](https://creativecommons.org/licenses/by/4.0/)，並標示是否修改。詳見[繁體中文授權摘要](https://creativecommons.org/licenses/by/4.0/deed.zh-hant)。
+You may share, adapt and use this material commercially. When sharing original or adapted material, credit the creators and source, link to the [licence](https://creativecommons.org/licenses/by/4.0/) and indicate any changes. See the [licence summary](https://creativecommons.org/licenses/by/4.0/deed.en).
 
-**署名範例**（以未修改的內容為例）
+**Example attribution for unmodified material**
 
-> [CHD Detect Dataset](https://github.com/yihong1120/CHD-Detect-Dataset)，Construction Hazard Detection 專案團隊（yihong1120），[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，未修改。
+> [CHD Detect Dataset](https://github.com/yihong1120/CHD-Detect-Dataset), Construction Hazard Detection project team (yihong1120), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), unmodified.
 
-### 第三方素材
+### Third-party material
 
-原始影像、示例圖與報告中的第三方影像，以及上游標註，均不在本專案的 CC BY 4.0 授權範圍內。使用或散布含有這些素材的檔案前，請先確認各自的授權與署名要求。
+The project’s CC BY 4.0 licence excludes original images, third-party images in examples and reports, and upstream annotations. Check the applicable permissions and attribution requirements before using or distributing files that contain these materials.
 
-## 參與貢獻
+## Contributing
 
-若發現漏標、類別錯誤或分割重複，請在 [Issues](https://github.com/yihong1120/CHD-Detect-Dataset/issues) 附上 `train` 或 `val`、影像檔名、類別 ID 和建議修正。若能追溯影像出處，請一併提供原始資料集網址、版本與授權說明。
+Report missing labels, incorrect classes or split overlap in [Issues](https://github.com/yihong1120/CHD-Detect-Dataset/issues). Include the split (`train` or `val`), file name, class ID and suggested correction. If you can trace an image, include the source dataset URL, version and licence details.
 
-[回到頁首](#chd-detect-dataset) · [物件類別總表](#物件類別總表) · [Pose 姿態估計資料集](https://github.com/yihong1120/CHD-Pose-Dataset)
+[Back to top](#chd-detect-dataset) · [Object classes](#object-classes) · [Pose dataset](https://github.com/yihong1120/CHD-Pose-Dataset)
