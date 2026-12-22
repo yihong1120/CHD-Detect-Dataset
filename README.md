@@ -29,7 +29,7 @@
 
 ## Annotated examples
 
-![Personal protective equipment, an excavator loading a lorry, a forklift truck and an aerial work platform](examples/example-a.jpg)
+![Personal protective equipment, an excavator loading a lorry, a forklift truck and an aerial work platform](examples/en-gb/example-a.jpg)
 
 **A1** shows separate boxes for a person, a helmet and harness straps. In **A2**, the bucket reaches over the tipper body, so the excavator and lorry boxes overlap. Compare the forklift driver in **A3** with the people on the platform in **A4**.
 
@@ -37,7 +37,7 @@
 
 ## Quick start
 
-This repository contains [annotated examples](examples/), [charts](charts/), [reports](reports/) and [data tables](metadata/).
+This repository contains [annotated examples](examples/en-gb/), [charts](charts/en-gb/), [reports](reports/en-gb/) and [data tables](metadata/).
 
 ### Download and verify the dataset
 
@@ -160,11 +160,11 @@ Equipment may have a box even when someone is carrying it or it is hanging up or
 
 ## Dataset statistics
 
-[One-page overview (PDF)](reports/dataset-statistics.pdf) · [Three-page report (PDF)](reports/dataset-report.pdf) · [Class data (CSV)](metadata/classes.csv) · [Co-occurrence counts (CSV)](metadata/cooccurrence.csv)
+[One-page overview (PDF)](reports/en-gb/dataset-statistics.pdf) · [Three-page report (PDF)](reports/en-gb/dataset-report.pdf) · [Class data (CSV)](metadata/classes.csv) · [Co-occurrence counts (CSV)](metadata/cooccurrence.csv)
 
 ### Seven-panel overview
 
-![Detect statistics by class and split, boxes and classes per image, relative area, resolution, dataset size and box centres](charts/dataset-statistics.png)
+![Detect statistics by class and split, boxes and classes per image, relative area, resolution, dataset size and box centres](charts/en-gb/dataset-statistics.png)
 
 **(a–b) Classes and splits** — People account for 40,272 boxes (23.71%), about 200 times the 201 asphalt paver boxes. The validation set has 7,801 person boxes and just 34 paver boxes. Each paver represents 2.94% of that class’s validation targets. Both plots show class IDs on the horizontal axis and counts on a logarithmic vertical scale.
 
@@ -193,7 +193,7 @@ Panel (f) compares image and object counts on logarithmic axes. The datasets use
 
 ### Image counts and object sizes by class
 
-![Training and validation images, share of boxes, median area and proportion below 1% of image area for all 31 classes](charts/class-metrics.png)
+![Training and validation images, share of boxes, median area and proportion below 1% of image area for all 31 classes](charts/en-gb/class-metrics.png)
 
 **Helmet and cone box counts are similar, yet helmets appear in 2,491 more images.** The 10,525 cones appear in 1,536 images, averaging 6.85 per image containing cones. The 10,083 helmets appear in 4,027 images, averaging 2.50 per image containing helmets.
 
@@ -218,7 +218,7 @@ The median box covers 0.059% of the image for cones and 47.67% for pavers. Resiz
 
 An image counts once per pair of classes, even if it contains several excavators and several tippers. Select the chart to enlarge it.
 
-![Matrix of 31 classes showing shared image counts, with colours relative to the row total and orange outlines for excavators and tippers](charts/cooccurrence-counts.png)
+![Matrix of 31 classes showing shared image counts, with colours relative to the row total and orange outlines for excavators and tippers](charts/en-gb/cooccurrence-counts.png)
 
 The orange cells have equal counts but different colours. Roughly half the 2,972 excavator images also show a tipper. Around three quarters of the 2,090 tipper images also show an excavator.
 
@@ -232,31 +232,31 @@ Including [group A](#annotated-examples), the gallery covers all 31 classes in 2
 
 ### Roadworks and civil engineering
 
-![Asphalt paver, row of bulldozers, concrete mixer and pump lorries, and cones on an access road](examples/example-b.jpg)
+![Asphalt paver, row of bulldozers, concrete mixer and pump lorries, and cones on an access road](examples/en-gb/example-b.jpg)
 
 In **B1**, a cone sits near the right edge. **B2** shows the blades of 5 bulldozers. In **B3**, use the drum and pumping equipment to distinguish the concrete lorries. The boxes around the 7 cones in **B4** shrink with distance along the road.
 
 ### People and protective equipment
 
-![Work at height beside a utility pole, forklift driver, cyclist and helmet close-up](examples/example-c.jpg)
+![Work at height beside a utility pole, forklift driver, cyclist and helmet close-up](examples/en-gb/example-c.jpg)
 
 **C1** shows two person boxes and two mask boxes beside a utility pole. In **C2**, the uncovered head has its own box. The cycle helmet in **C3** belongs to `helmet`. Only the upper body is visible in **C4**.
 
 ### Heavy machinery
 
-![Loader, road roller, piling rig and crane](examples/example-d.jpg)
+![Loader, road roller, piling rig and crane](examples/en-gb/example-d.jpg)
 
 Compare the loader’s large bucket in **D1** with the wide blades in B2. The roller and driver in **D2** have separate boxes. Compare the piling mast in **D3** with the crane jib in **D4**. Across the dataset, 4,589 images show both people and construction machinery.
 
 ### Transport and emergency vehicles
 
-![Flatbed lorry, articulated lorry, fire engine and pick-up](examples/example-e.jpg)
+![Flatbed lorry, articulated lorry, fire engine and pick-up](examples/en-gb/example-e.jpg)
 
 **E1** separates the flatbed lorry, crane jib and forklift. **E2** shows a bus and cars beside the articulated lorry. There are 3 fire engines in **E3**. In **E4**, compare the pick-up’s open load bed with the body of a car.
 
 ### Road traffic
 
-![Bus, motorcycles on display, rider on a circuit and van](examples/example-f.jpg)
+![Bus, motorcycles on display, rider on a circuit and van](examples/en-gb/example-f.jpg)
 
 The person box in **F1** lies within the bus window. **F2** shows 4 motorcycle boxes. **F3** labels the rider and equipment separately. **F4** includes a van, a car and a utility pole. Across the dataset, the 4,123 images containing cars average 3.04 cars each.
 

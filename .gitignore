@@ -8,16 +8,28 @@
 
 !/examples/
 /examples/*
-!/examples/example-[a-f].jpg
+!/examples/en-gb/
+!/examples/fr/
+!/examples/zh-tw/
+/examples/*/*
+!/examples/*/example-[a-f].jpg
 
 !/charts/
 /charts/*
-!/charts/*.png
+!/charts/en-gb/
+!/charts/fr/
+!/charts/zh-tw/
+/charts/*/*
+!/charts/*/*.png
 
 !/reports/
 /reports/*
-!/reports/dataset-report.pdf
-!/reports/dataset-statistics.pdf
+!/reports/en-gb/
+!/reports/fr/
+!/reports/zh-tw/
+/reports/*/*
+!/reports/*/dataset-report.pdf
+!/reports/*/dataset-statistics.pdf
 
 !/metadata/
 /metadata/*

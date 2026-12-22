@@ -29,7 +29,7 @@
 
 ## Exemples annotés
 
-![Équipements de protection, pelle chargeant un camion, chariot élévateur et nacelle](examples/example-a.jpg)
+![Équipements de protection, pelle chargeant un camion, chariot élévateur et nacelle](examples/fr/example-a.jpg)
 
 Dans **A1**, trois boîtes délimitent la personne, le casque et les bretelles du harnais. Dans **A2**, le godet surplombe la benne, ce qui explique le chevauchement des boîtes de la pelle et du camion. Comparez le cariste en **A3** aux personnes dans la nacelle en **A4**.
 
@@ -37,7 +37,7 @@ Dans **A1**, trois boîtes délimitent la personne, le casque et les bretelles d
 
 ## Démarrage rapide
 
-Ce dépôt contient les [exemples annotés](examples/), les [graphiques](charts/), les [rapports](reports/) et les [tableaux de données](metadata/).
+Ce dépôt contient les [exemples annotés](examples/fr/), les [graphiques](charts/fr/), les [rapports](reports/fr/) et les [tableaux de données](metadata/).
 
 ### Téléchargement et vérification
 
@@ -160,11 +160,11 @@ Un équipement peut être annoté même s’il est tenu à la main, suspendu ou 
 
 ## Statistiques du jeu de données
 
-[Synthèse sur une page (PDF)](reports/dataset-statistics.pdf) · [Rapport de trois pages (PDF)](reports/dataset-report.pdf) · [Données par classe (CSV)](metadata/classes.csv) · [Cooccurrences (CSV)](metadata/cooccurrence.csv)
+[Synthèse sur une page (PDF)](reports/fr/dataset-statistics.pdf) · [Rapport de trois pages (PDF)](reports/fr/dataset-report.pdf) · [Données par classe (CSV)](metadata/classes.csv) · [Cooccurrences (CSV)](metadata/cooccurrence.csv)
 
 ### Vue en sept graphiques
 
-![Statistiques de Detect par classe et sous-ensemble, boîtes et classes par image, surface relative, résolution, taille du jeu et centres des boîtes](charts/dataset-statistics.png)
+![Statistiques de Detect par classe et sous-ensemble, boîtes et classes par image, surface relative, résolution, taille du jeu et centres des boîtes](charts/fr/dataset-statistics.png)
 
 **(a–b) Classes et répartition** — Les personnes représentent 40 272 boîtes (23,71 %), soit environ 200 fois les 201 boîtes des finisseurs. En validation, on compte 7 801 boîtes de personnes et seulement 34 de finisseurs. Chaque finisseur représente donc 2,94 % des objets de sa classe en validation. Les deux graphiques présentent les identifiants en abscisse et les effectifs en ordonnée sur une échelle logarithmique.
 
@@ -193,7 +193,7 @@ Le graphique (f) compare les nombres d’images et d’objets sur deux axes loga
 
 ### Nombre d’images et taille des objets par classe
 
-![Images d’entraînement et de validation, part des boîtes, surface médiane et proportion sous 1 % de la surface de l’image pour les 31 classes](charts/class-metrics.png)
+![Images d’entraînement et de validation, part des boîtes, surface médiane et proportion sous 1 % de la surface de l’image pour les 31 classes](charts/fr/class-metrics.png)
 
 **Les nombres de casques et de cônes sont proches, mais les casques figurent dans 2 491 images de plus.** Les 10 525 cônes se répartissent sur 1 536 images, soit 6,85 par image contenant des cônes. Les 10 083 casques figurent dans 4 027 images, soit 2,50 par image contenant des casques.
 
@@ -218,7 +218,7 @@ La surface médiane des boîtes représente 0,059 % de l’image pour les côn
 
 Chaque image compte une seule fois par paire de classes, même si plusieurs pelles et plusieurs camions-bennes y figurent. Cliquez sur le graphique pour l’agrandir.
 
-![Matrice des 31 classes avec effectifs communs, couleurs relatives au total de la ligne et encadrés orange pour les pelles et les camions-bennes](charts/cooccurrence-counts.png)
+![Matrice des 31 classes avec effectifs communs, couleurs relatives au total de la ligne et encadrés orange pour les pelles et les camions-bennes](charts/fr/cooccurrence-counts.png)
 
 Les cases encadrées en orange ont le même effectif mais des couleurs différentes. Environ la moitié des 2 972 images de pelles montrent aussi un camion-benne. Environ les trois quarts des 2 090 images de camions-bennes montrent aussi une pelle.
 
@@ -232,31 +232,31 @@ Avec le [groupe A](#exemples-annotés), la galerie couvre les 31 classes dans 24
 
 ### Travaux routiers et génie civil
 
-![Finisseur, rangée de bouteurs, camion-toupie, camion-pompe et cônes sur une voie d’accès](examples/example-b.jpg)
+![Finisseur, rangée de bouteurs, camion-toupie, camion-pompe et cônes sur une voie d’accès](examples/fr/example-b.jpg)
 
 En **B1**, un cône se trouve près du bord droit. **B2** montre les lames de 5 bouteurs. En **B3**, le tambour et la pompe distinguent les deux types de camions à béton. En **B4**, les boîtes des 7 cônes rétrécissent avec la distance le long de la route.
 
 ### Personnes et équipements de protection
 
-![Travail en hauteur près d’un poteau, cariste, cycliste et gros plan sur un casque](examples/example-c.jpg)
+![Travail en hauteur près d’un poteau, cariste, cycliste et gros plan sur un casque](examples/fr/example-c.jpg)
 
 En **C1**, deux boîtes de personnes et deux de masques se trouvent près d’un poteau. En **C2**, la tête nue a sa propre boîte. Le casque de vélo de **C3** appartient à `helmet`. En **C4**, seul le haut du corps est visible.
 
 ### Engins de chantier
 
-![Chargeuse, rouleau compresseur, machine de battage et grue](examples/example-d.jpg)
+![Chargeuse, rouleau compresseur, machine de battage et grue](examples/fr/example-d.jpg)
 
 Comparez le grand godet de la chargeuse en **D1** aux larges lames de B2. En **D2**, le rouleau et son conducteur ont des boîtes distinctes. Comparez le mât de battage de **D3** à la flèche de la grue de **D4**. Au total, 4 589 images montrent à la fois des personnes et des engins de chantier.
 
 ### Véhicules de transport et de secours
 
-![Camion-plateau, ensemble articulé, camion de pompiers et pick-up](examples/example-e.jpg)
+![Camion-plateau, ensemble articulé, camion de pompiers et pick-up](examples/fr/example-e.jpg)
 
 **E1** distingue le camion-plateau, la flèche de la grue et le chariot élévateur. **E2** montre un bus et des voitures à côté de l’ensemble articulé. **E3** présente 3 camions de pompiers. En **E4**, comparez la benne ouverte du pick-up à la carrosserie d’une voiture.
 
 ### Circulation routière
 
-![Bus, exposition de motos, pilote sur circuit et fourgonnette](examples/example-f.jpg)
+![Bus, exposition de motos, pilote sur circuit et fourgonnette](examples/fr/example-f.jpg)
 
 En **F1**, la boîte de la personne se trouve dans l’encadrement de la fenêtre du bus. **F2** montre 4 boîtes de motos. **F3** distingue le pilote de son équipement. **F4** réunit une fourgonnette, une voiture et un poteau. Les 4 123 images contenant des voitures en montrent en moyenne 3,04 chacune.
 
