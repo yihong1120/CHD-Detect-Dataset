@@ -20,7 +20,7 @@
   <a href="#分布分析">統計</a> ·
   <a href="#標註圖集">圖集</a> ·
   <a href="#資料品質與限制">品質</a> ·
-  <a href="#來源與授權">授權</a>
+  <a href="#來源與授權">CC BY 4.0</a>
 </p>
 
 ## 標註示例
@@ -37,7 +37,7 @@
 
 ### 下載與檢查
 
-從 [OneDrive 下載 Detect 資料集](https://1drv.ms/u/c/fe8347250d266d29/IQBPGofzRJs7TKHWB8mmndqQAQDoRLQ8PMHdzVR-QjpEDVY?e=c6aby3)（限授權成員[內部使用](LICENSE)）。解壓後進入含有 `data.yaml` 的目錄，後續指令都在這裡執行。下載包的主要檔案如下。
+從 [OneDrive 下載 Detect 資料集](https://1drv.ms/u/c/fe8347250d266d29/IQBPGofzRJs7TKHWB8mmndqQAQDoRLQ8PMHdzVR-QjpEDVY?e=c6aby3)（[CC BY 4.0 適用範圍與第三方素材](#來源與授權)）。解壓後進入含有 `data.yaml` 的目錄，後續指令都在這裡執行。下載包的主要檔案如下。
 
 ```text
 .
@@ -303,9 +303,19 @@ ID 順序與 `data.yaml` 一致。**訓練、驗證、合計** 計算標註框�
 
 目前可追溯至本機檔名與資料分割。JPEG 的 EXIF 沒有提供可用的相機廠牌、機型、作者、版權或 GPS 紀錄。各上游資料集的名稱、版本、網址、逐張作者與授權仍待核對。
 
-**[CHD 資料集內部使用授權條款](LICENSE)** 適用於本儲存庫與下載包中團隊有權授權的內容。經授權的專案成員可在內部整理及修改資料、訓練與評估模型。請勿對外散布資料或公開下載連結。
+### 開放授權
 
-原始影像、示例圖與報告中的第三方影像，以及上游標註，仍依各自的授權條件使用。使用前請先確認相關權限與署名要求。
+團隊有權授權的原創內容採用 **[創用 CC 姓名標示 4.0 國際（CC BY 4.0）](LICENSE)**。適用範圍包括本儲存庫及下載包中的文件、偵測標註、類別定義、統計圖表及報告。
+
+你可以分享、修改及商業使用這些內容。分享原作或改作時，請註明作者與來源、附上[授權連結](https://creativecommons.org/licenses/by/4.0/)，並標示是否修改。詳見[繁體中文授權摘要](https://creativecommons.org/licenses/by/4.0/deed.zh-hant)。
+
+**署名範例**（以未修改的內容為例）
+
+> [CHD Detect Dataset](https://github.com/yihong1120/CHD-Detect-Dataset)，Construction Hazard Detection 專案團隊（yihong1120），[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，未修改。
+
+### 第三方素材
+
+原始影像、示例圖與報告中的第三方影像，以及上游標註，均不在本專案的 CC BY 4.0 授權範圍內。使用或散布含有這些素材的檔案前，請先確認各自的授權與署名要求。
 
 ## 參與貢獻
 
