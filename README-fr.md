@@ -310,7 +310,7 @@ Si vous utilisez le jeu de données CHD Detect Dataset dans un article ou un rap
 
 ```bibtex
 @dataset{chd_detect_dataset,
-  author    = {{Construction Hazard Detection project team}},
+  author    = {Wong, Yi Hung and Chang, Po Kai and Chang, Chia Jung and Cheng, Chung Nan},
   title     = {{CHD Detect Dataset}},
   year      = {2026},
   publisher = {GitHub},
@@ -320,7 +320,7 @@ Si vous utilisez le jeu de données CHD Detect Dataset dans un article ou un rap
 
 **Référence suggérée au format APA**
 
-> Construction Hazard Detection project team. (2026). *CHD Detect Dataset* (Commit 14c29c4) [Data set]. GitHub. <https://github.com/yihong1120/CHD-Detect-Dataset/tree/14c29c4744e637aae0441a6a734f5b7f0d0495e1>
+> Wong, Y. H., Chang, P. K., Chang, C. J., & Cheng, C. N. (2026). *CHD Detect Dataset* (Commit 14c29c4) [Data set]. GitHub. <https://github.com/yihong1120/CHD-Detect-Dataset/tree/14c29c4744e637aae0441a6a734f5b7f0d0495e1>
 
 Si vous avez également utilisé le [logiciel Construction Hazard Detection](https://github.com/yihong1120/Construction-Hazard-Detection#citation), citez séparément la version utilisée. Le [DOI Zenodo de la version v6.0.0](https://doi.org/10.5281/zenodo.25186297) désigne uniquement le logiciel.
 
@@ -338,7 +338,7 @@ Vous pouvez partager, adapter et exploiter ces contenus à des fins commerciales
 
 **Exemple de mention pour un contenu non modifié**
 
-> [CHD Detect Dataset](https://github.com/yihong1120/CHD-Detect-Dataset), équipe du projet Construction Hazard Detection (yihong1120), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), sans modification.
+> [CHD Detect Dataset](https://github.com/yihong1120/CHD-Detect-Dataset), Yi Hung Wong, Po Kai Chang, Chia Jung Chang et Chung Nan Cheng, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), sans modification.
 
 ### Contenus de tiers
 

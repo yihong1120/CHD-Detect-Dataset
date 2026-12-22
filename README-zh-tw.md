@@ -310,7 +310,7 @@ ID 順序與 `data.yaml` 一致。**訓練、驗證、合計** 計算標註框�
 
 ```bibtex
 @dataset{chd_detect_dataset,
-  author    = {{Construction Hazard Detection project team}},
+  author    = {Wong, Yi Hung and Chang, Po Kai and Chang, Chia Jung and Cheng, Chung Nan},
   title     = {{CHD Detect Dataset}},
   year      = {2026},
   publisher = {GitHub},
@@ -320,7 +320,7 @@ ID 順序與 `data.yaml` 一致。**訓練、驗證、合計** 計算標註框�
 
 **建議引用格式（APA）**
 
-> Construction Hazard Detection project team. (2026). *CHD Detect Dataset* (Commit 14c29c4) [Data set]. GitHub. <https://github.com/yihong1120/CHD-Detect-Dataset/tree/14c29c4744e637aae0441a6a734f5b7f0d0495e1>
+> Wong, Y. H., Chang, P. K., Chang, C. J., & Cheng, C. N. (2026). *CHD Detect Dataset* (Commit 14c29c4) [Data set]. GitHub. <https://github.com/yihong1120/CHD-Detect-Dataset/tree/14c29c4744e637aae0441a6a734f5b7f0d0495e1>
 
 若也使用了 [Construction Hazard Detection 軟體](https://github.com/yihong1120/Construction-Hazard-Detection#citation)，請另行引用實際使用的軟體版本。[Zenodo DOI](https://doi.org/10.5281/zenodo.25186297) 僅對應主程式 v6.0.0。
 
@@ -338,7 +338,7 @@ ID 順序與 `data.yaml` 一致。**訓練、驗證、合計** 計算標註框�
 
 **署名範例**（以未修改的內容為例）
 
-> [CHD Detect Dataset](https://github.com/yihong1120/CHD-Detect-Dataset)，Construction Hazard Detection 專案團隊（yihong1120），[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，未修改。
+> [CHD Detect Dataset](https://github.com/yihong1120/CHD-Detect-Dataset)，翁逸宏、張博凱、張家榮、鄭中南，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，未修改。
 
 ### 第三方素材
 

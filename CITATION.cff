@@ -2,7 +2,14 @@ cff-version: 1.2.0
 type: dataset
 title: CHD Detect Dataset
 authors:
-  - name: Construction Hazard Detection project team
+  - family-names: Wong
+    given-names: Yi Hung
+  - family-names: Chang
+    given-names: Po Kai
+  - family-names: Chang
+    given-names: Chia Jung
+  - family-names: Cheng
+    given-names: Chung Nan
 message: >-
   Please cite the CHD Detect Dataset and identify the repository revision you used.
   If you downloaded the archive, record the download date as well.
