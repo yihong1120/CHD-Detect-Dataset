@@ -1,26 +1,31 @@
-<h1 align="center">Construction Hazard Detection Dataset</h1>
+<p align="center">
+  <a href="https://github.com/yihong1120/Construction-Hazard-Detection">Construction Hazard Detection</a> · <strong>Detect 物件偵測</strong> · <a href="https://github.com/yihong1120/CHD-Pose-Dataset">Pose 姿態估計</a>
+</p>
+
+<h1 align="center">CHD Detect Dataset</h1>
 
 <p align="center">
-  <a href="https://github.com/yihong1120/Construction-Hazard-Detection">工地危害偵測專案</a>的 <code>YOLO Detect</code> 資料集，涵蓋人員、防護裝備、機具、車輛與道路設施。
+  工地危害偵測專案的 <code>YOLO Detect</code> 資料集，以外框標記人員、防護裝備、施工機具、車輛與道路設施。
 </p>
 
 <p align="center">
-  <strong>19,325</strong> 張影像　·　<strong>169,863</strong> 個標註框　·　<strong>31</strong> 類物件
+  <strong>19,325</strong> 張影像　·　<strong>31</strong> 類物件　·　<strong>169,863</strong> 個標註框
 </p>
 
 <p align="center">
-  <a href="https://1drv.ms/u/c/fe8347250d266d29/IQBPGofzRJs7TKHWB8mmndqQAQDoRLQ8PMHdzVR-QjpEDVY?e=c6aby3"><strong>下載資料集</strong></a> ·
+  <a href="https://1drv.ms/u/c/fe8347250d266d29/IQBPGofzRJs7TKHWB8mmndqQAQDoRLQ8PMHdzVR-QjpEDVY?e=c6aby3"><strong>下載 Detect 資料集</strong></a> ·
   <a href="#快速開始">快速開始</a> ·
   <a href="#物件類別總表">類別</a> ·
   <a href="#標註欄位與屬性">標註</a> ·
   <a href="#分布分析">統計</a> ·
   <a href="#標註圖集">圖集</a> ·
+  <a href="#資料品質與限制">品質</a> ·
   <a href="#來源與授權">授權</a>
 </p>
 
 ## 標註示例
 
-![人員與防墜裝備、挖掘機裝車、堆高機搬運與高空作業平台](example-a.jpg)
+![人員與防墜裝備、挖掘機裝車、堆高機搬運與高空作業平台](examples/example-a.jpg)
 
 **A1** 標出人員、安全帽和防墜肩帶。**A2** 的挖斗伸到車斗上方，挖掘機與傾卸卡車的框彼此重疊。**A3、A4** 可對照堆高機駕駛與高空作業平台上的人員。
 
@@ -28,7 +33,11 @@
 
 ## 快速開始
 
-使用頁首的「下載資料集」從 OneDrive 取得完整影像與標註。解壓後進入含有 `data.yaml` 的目錄，後續指令都在這裡執行。
+這個儲存庫收錄[標註示例](examples/)、[統計圖表](charts/)、[分析報告](reports/)和[統計資料](metadata/)。
+
+### 下載與檢查
+
+從 [OneDrive 下載 Detect 資料集](https://1drv.ms/u/c/fe8347250d266d29/IQBPGofzRJs7TKHWB8mmndqQAQDoRLQ8PMHdzVR-QjpEDVY?e=c6aby3)（僅供[內部使用](#來源與授權)）。解壓後進入含有 `data.yaml` 的目錄，後續指令都在這裡執行。下載包的主要檔案如下。
 
 ```text
 .
@@ -42,7 +51,9 @@
     └── val/           #  34,786 個框
 ```
 
-訓練集與驗證集按影像張數切分為 **80% / 20%**，沒有獨立測試集。每張影像在同一分割都有同名的 `.txt`，例如 `images/val/abc.jpg` 對應 `labels/val/abc.txt`。
+訓練集與驗證集的影像張數約為 **80% / 20%**，沒有獨立測試集。影像和標註依分割與檔名配對，例如 `images/val/abc.jpg` 對應 `labels/val/abc.txt`。每個物件占一行。
+
+> **跨任務訓練前請先核對分割。** Detect 和 Pose 共用影像，其中 [6,158 張在兩個任務中分屬不同集合](#資料品質與限制)。同名類別的 ID 也可能不同，例如交通錐在 Detect 是 `7`，在 Pose 是 `1`。
 
 <details>
 <summary>用 Python 3 檢查下載的影像、標註配對及框數</summary>
@@ -70,10 +81,10 @@ for split, expected in {"train": (15460, 135077), "val": (3865, 34786)}.items():
 
 ### 開始訓練
 
-若環境尚未安裝 [Ultralytics](https://docs.ultralytics.com/quickstart/)，可先執行 `python -m pip install ultralytics`。在 Bash 執行下列指令，依提示輸入本機偵測模型的權重路徑。更多參數見[訓練指南](https://docs.ultralytics.com/modes/train/)。
+若尚未安裝 [Ultralytics](https://docs.ultralytics.com/quickstart/)，請先執行 `python -m pip install ultralytics`。在 Bash 執行下列指令，依提示輸入本機[物件偵測模型](https://docs.ultralytics.com/tasks/detect/)的權重路徑。更多參數見[訓練指南](https://docs.ultralytics.com/modes/train/)。
 
 ```bash
-read -r -p "模型權重檔路徑 (.pt) " weights
+read -r -p "物件偵測模型權重檔路徑 (.pt) " weights
 yolo detect train data="$PWD/data.yaml" model="$weights"
 ```
 
@@ -145,11 +156,11 @@ ID 順序與 `data.yaml` 一致。**訓練、驗證、合計** 計算標註框�
 
 ## 分布分析
 
-[單頁統計圖 PDF](dataset-statistics.pdf) · [三頁統計報告 PDF](dataset-report.pdf) · [逐類數據 CSV](classes.csv) · [共現張數 CSV](cooccurrence.csv)
+[單頁統計圖 PDF](reports/dataset-statistics.pdf) · [三頁統計報告 PDF](reports/dataset-report.pdf) · [逐類數據 CSV](metadata/classes.csv) · [共現張數 CSV](metadata/cooccurrence.csv)
 
 ### 七區統計總圖
 
-![工地危害偵測資料集統計。依序為各類框數與出現張數、訓練與驗證框數、每圖框數與類別數、相對面積、解析度、資料集規模、整體與各類框中心分布](dataset-statistics.png)
+![工地危害偵測資料集統計。依序為各類框數與出現張數、訓練與驗證框數、每圖框數與類別數、相對面積、解析度、資料集規模、整體與各類框中心分布](charts/dataset-statistics.png)
 
 **(a–b) 類別與分割**　人員有 40,272 框，占全部框的 23.71%，約為瀝青鋪築機 201 框的 200 倍。驗證集有 7,801 個人員框，瀝青鋪築機只有 34 框，後者每一個案例就占該類驗證目標的 2.94%。兩圖的橫軸是類別 ID，縱軸採對數刻度。
 
@@ -178,7 +189,7 @@ ID 順序與 `data.yaml` 一致。**訓練、驗證、合計** 計算標註框�
 
 ### 各類影像張數與物件大小
 
-![31 類各自的訓練和驗證影像張數、框數占比、面積中位數及面積低於原圖 1% 的框所占比例](class-metrics.png)
+![31 類各自的訓練和驗證影像張數、框數占比、面積中位數及面積低於原圖 1% 的框所占比例](charts/class-metrics.png)
 
 **安全帽與交通錐的框數接近，出現張數相差 2,491 張。** 交通錐的 10,525 框集中在 1,536 張圖，平均每張含交通錐的影像有 6.85 個。安全帽的 10,083 框分布在 4,027 張圖，平均每張有 2.50 個。
 
@@ -203,7 +214,7 @@ ID 順序與 `data.yaml` 一致。**訓練、驗證、合計** 計算標註框�
 
 同一張影像中，即使多台挖掘機與多輛傾卸卡車一起出現，這對類別也只計一次。點選圖表可放大查看各組合。
 
-![31 類共現矩陣。數字為同圖張數，底色以該列影像數為分母。橘框為挖掘機與傾卸卡車。](cooccurrence-counts.png)
+![31 類共現矩陣。數字為同圖張數，底色以該列影像數為分母。橘框為挖掘機與傾卸卡車。](charts/cooccurrence-counts.png)
 
 橘框的張數相同，底色卻不同。從 2,972 張挖掘機影像來看，約一半也有傾卸卡車。從 2,090 張傾卸卡車影像來看，約四分之三也有挖掘機。
 
@@ -217,31 +228,31 @@ ID 順序與 `data.yaml` 一致。**訓練、驗證、合計** 計算標註框�
 
 ### 道路與土木施工
 
-![瀝青鋪築機、成排推土機、混凝土攪拌車與泵浦車、施工便道交通錐](example-b.jpg)
+![瀝青鋪築機、成排推土機、混凝土攪拌車與泵浦車、施工便道交通錐](examples/example-b.jpg)
 
 **B1** 的交通錐貼近畫面右緣。**B2** 可看到 5 台推土機的前鏟。**B3** 可從攪拌筒和泵送設備分辨兩種混凝土車。**B4** 的 7 個交通錐沿路延伸，遠處的框明顯變小。
 
 ### 人員與防護裝備
 
-![電線桿旁高空作業、堆高機駕駛、單車騎士與安全帽近景](example-c.jpg)
+![電線桿旁高空作業、堆高機駕駛、單車騎士與安全帽近景](examples/example-c.jpg)
 
 **C1** 的電線桿旁有兩個人員框和兩個口罩框。**C2** 對未戴安全帽的頭部另標一框。**C3** 的自行車安全帽屬於 `helmet`。**C4** 只看得到人員上半身。
 
 ### 大型施工機具
 
-![裝載機、壓路機、打樁機與起重機](example-d.jpg)
+![裝載機、壓路機、打樁機與起重機](examples/example-d.jpg)
 
 **D1** 的裝載機前端有大型鏟斗，與 B2 的寬推土鏟不同。**D2** 的壓路機和駕駛各有自己的框。**D3、D4** 可比較打樁機的樁架與起重機的吊臂。全資料集有 4,589 張影像同時標出人員與施工機具。
 
 ### 運輸與救援車輛
 
-![平台貨車、半拖車、消防車與皮卡車](example-e.jpg)
+![平台貨車、半拖車、消防車與皮卡車](examples/example-e.jpg)
 
 **E1** 分開標出平台貨車、吊臂與堆高機。**E2** 的半拖車旁有巴士及小客車。**E3** 有 3 台消防車。**E4** 可對照皮卡車的開放式貨斗和一般小客車的車身。
 
 ### 道路交通
 
-![巴士、機車展示、賽道騎士與廂型車](example-f.jpg)
+![巴士、機車展示、賽道騎士與廂型車](examples/example-f.jpg)
 
 **F1** 的人員框位於巴士車窗內。**F2** 有 4 個機車框，**F3** 另標騎士與裝備。**F4** 同時出現廂型車、小客車及電線桿。全資料集有 4,123 張影像含小客車，平均每張有 3.04 輛。
 
@@ -284,6 +295,7 @@ ID 順序與 `data.yaml` 一致。**訓練、驗證、合計** 計算標註框�
 - **配對與邊界**　已檢查 19,325 組影像和標註檔。所有類別 ID 均在 0–30，寬高為正，框的邊界均落在影像範圍內（浮點容差 `0.00001`）。同張圖內未見五個欄位完全相同的重複框。
 - **空標註**　訓練集 923 張、驗證集 202 張，共 1,125 張影像沒有標註框。可能是背景，也可能漏標，建議抽查後再當作負樣本。
 - **影像重複**　全部 JPEG 的 SHA-256 值互異。重新壓縮、裁切或連續拍攝的相似場景仍可能跨分割出現。類別和框的位置是否正確，仍需人工檢視。
+- **跨任務重疊**　本版與[姿態估計資料集](https://github.com/yihong1120/CHD-Pose-Dataset)共用 19,325 張影像。Detect 訓練集與 Pose 驗證集重疊 3,081 張，Pose 訓練集與 Detect 驗證集重疊 3,077 張。跨任務預訓練時，請先統一分割，或另備未參與訓練的測試集。
 
 ## 來源與授權
 
@@ -295,6 +307,6 @@ ID 順序與 `data.yaml` 一致。**訓練、驗證、合計** 計算標註框�
 
 ## 參與貢獻
 
-若發現漏標、類別錯誤或分割重複，請在 [Issues](https://github.com/yihong1120/Construction-Hazard-Detection-Dataset/issues) 附上 `train` 或 `val`、影像檔名、類別 ID 和建議修正。若能追溯影像出處，請一併提供原始資料集網址、版本與授權說明。
+若發現漏標、類別錯誤或分割重複，請在 [Issues](https://github.com/yihong1120/CHD-Detect-Dataset/issues) 附上 `train` 或 `val`、影像檔名、類別 ID 和建議修正。若能追溯影像出處，請一併提供原始資料集網址、版本與授權說明。
 
-[回到頁首](#construction-hazard-detection-dataset) · [物件類別總表](#物件類別總表)
+[回到頁首](#chd-detect-dataset) · [物件類別總表](#物件類別總表) · [Pose 姿態估計資料集](https://github.com/yihong1120/CHD-Pose-Dataset)
