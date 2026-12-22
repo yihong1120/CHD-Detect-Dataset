@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+type: dataset
+title: CHD Detect Dataset
+authors:
+  - name: Construction Hazard Detection project team
+message: >-
+  Please cite the CHD Detect Dataset and identify the repository revision you used.
+  If you downloaded the archive, record the download date as well.
+abstract: >-
+  Object detection dataset with 19,325 images and 169,863 bounding boxes across 31 classes.
+repository: https://github.com/yihong1120/CHD-Detect-Dataset
+url: https://github.com/yihong1120/CHD-Detect-Dataset

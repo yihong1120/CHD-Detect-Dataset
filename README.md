@@ -24,6 +24,7 @@
   <a href="#dataset-statistics">Statistics</a> ·
   <a href="#annotation-gallery">Gallery</a> ·
   <a href="#data-quality-and-limitations">Quality</a> ·
+  <a href="#citation">Citation</a> ·
   <a href="#sources-and-licence">CC BY 4.0</a>
 </p>
 
@@ -300,6 +301,28 @@ Find each original in `images/val/`. Replace the extension with `.txt` to find i
 - **Empty labels** — The 1,125 images without boxes comprise 923 training and 202 validation images. Some may show only background, others may lack annotations. Inspect a sample before using them as negatives.
 - **Duplicate images** — All JPEG files have distinct SHA-256 hashes. Similar scenes from bursts, crops or recompression may still span both splits. Class assignments and box positions still need visual review.
 - **Overlap between tasks** — This release shares all 19,325 images with the [Pose dataset](https://github.com/yihong1120/CHD-Pose-Dataset). Detect training and Pose validation share 3,081 images. Pose training and Detect validation share 3,077. Before pre-training on the other task, align the splits or reserve a separate test set unseen during training.
+
+## Citation
+
+If you use the CHD Detect Dataset in a paper or technical report, include the release tag or Git commit you used. The examples below refer to [commit `14c29c4`](https://github.com/yihong1120/CHD-Detect-Dataset/tree/14c29c4744e637aae0441a6a734f5b7f0d0495e1). If you downloaded the archive from OneDrive, also record the download date in your methods. [Citation metadata](./CITATION.cff)
+
+**BibTeX**
+
+```bibtex
+@dataset{chd_detect_dataset,
+  author    = {{Construction Hazard Detection project team}},
+  title     = {{CHD Detect Dataset}},
+  year      = {2026},
+  publisher = {GitHub},
+  url       = {https://github.com/yihong1120/CHD-Detect-Dataset/tree/14c29c4744e637aae0441a6a734f5b7f0d0495e1}
+}
+```
+
+**Suggested APA citation**
+
+> Construction Hazard Detection project team. (2026). *CHD Detect Dataset* (Commit 14c29c4) [Data set]. GitHub. <https://github.com/yihong1120/CHD-Detect-Dataset/tree/14c29c4744e637aae0441a6a734f5b7f0d0495e1>
+
+If you also used the [Construction Hazard Detection software](https://github.com/yihong1120/Construction-Hazard-Detection#citation), cite its version separately. The [Zenodo DOI for v6.0.0](https://doi.org/10.5281/zenodo.25186297) identifies the software only.
 
 ## Sources and licence
 

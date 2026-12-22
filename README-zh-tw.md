@@ -24,6 +24,7 @@
   <a href="#分布分析">統計</a> ·
   <a href="#標註圖集">圖集</a> ·
   <a href="#資料品質與限制">品質</a> ·
+  <a href="#引用方式">引用</a> ·
   <a href="#來源與授權">CC BY 4.0</a>
 </p>
 
@@ -300,6 +301,28 @@ ID 順序與 `data.yaml` 一致。**訓練、驗證、合計** 計算標註框�
 - **空標註**　訓練集 923 張、驗證集 202 張，共 1,125 張影像沒有標註框。可能是背景，也可能漏標，建議抽查後再當作負樣本。
 - **影像重複**　全部 JPEG 的 SHA-256 值互異。重新壓縮、裁切或連續拍攝的相似場景仍可能跨分割出現。類別和框的位置是否正確，仍需人工檢視。
 - **跨任務重疊**　本版與[姿態估計資料集](https://github.com/yihong1120/CHD-Pose-Dataset/blob/main/README-zh-tw.md)共用 19,325 張影像。Detect 訓練集與 Pose 驗證集重疊 3,081 張，Pose 訓練集與 Detect 驗證集重疊 3,077 張。跨任務預訓練時，請先統一分割，或另備未參與訓練的測試集。
+
+## 引用方式
+
+若在論文或技術報告中使用 CHD Detect Dataset，請註明實際使用的版本標籤或 Git 提交雜湊值。以下範例對應 [Git 提交 `14c29c4`](https://github.com/yihong1120/CHD-Detect-Dataset/tree/14c29c4744e637aae0441a6a734f5b7f0d0495e1)。若從 OneDrive 下載資料集，請在研究方法中一併記錄下載日期。[引用資料檔](./CITATION.cff)
+
+**BibTeX**
+
+```bibtex
+@dataset{chd_detect_dataset,
+  author    = {{Construction Hazard Detection project team}},
+  title     = {{CHD Detect Dataset}},
+  year      = {2026},
+  publisher = {GitHub},
+  url       = {https://github.com/yihong1120/CHD-Detect-Dataset/tree/14c29c4744e637aae0441a6a734f5b7f0d0495e1}
+}
+```
+
+**建議引用格式（APA）**
+
+> Construction Hazard Detection project team. (2026). *CHD Detect Dataset* (Commit 14c29c4) [Data set]. GitHub. <https://github.com/yihong1120/CHD-Detect-Dataset/tree/14c29c4744e637aae0441a6a734f5b7f0d0495e1>
+
+若也使用了 [Construction Hazard Detection 軟體](https://github.com/yihong1120/Construction-Hazard-Detection#citation)，請另行引用實際使用的軟體版本。[Zenodo DOI](https://doi.org/10.5281/zenodo.25186297) 僅對應主程式 v6.0.0。
 
 ## 來源與授權
 
