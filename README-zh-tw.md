@@ -9,6 +9,7 @@
 <h1 align="center">CHD Detect Dataset</h1>
 
 <p align="center">
+  <a href="https://doi.org/10.5281/zenodo.25623797"><img src="https://zenodo.org/badge/github/1505807570.svg" alt="所有版本的 Zenodo DOI"></a>
   <a href="#標註欄位與屬性"><img src="https://img.shields.io/badge/YOLO-Detect-0069B4" alt="YOLO Detect 標註格式"></a>
   <a href="https://huggingface.co/yihong1120/Construction-Hazard-Detection/tree/main/models/yolo26_detect_31cls"><img src="https://img.shields.io/badge/Hugging%20Face-YOLO26-FFD21E?logo=huggingface" alt="Hugging Face 上的 YOLO26 模型"></a>
   <a href="#yolo26-驗證結果"><img src="https://img.shields.io/badge/%E9%A9%97%E8%AD%89%E7%B5%90%E6%9E%9C-50%20%E7%B5%84-5156B8" alt="YOLO26 的 50 組驗證結果"></a>
@@ -338,23 +339,25 @@ ID 順序與 `data.yaml` 一致。**訓練、驗證、合計** 計算標註框�
 
 ## 引用方式
 
-若在論文或技術報告中使用 CHD Detect Dataset，請註明實際使用的版本標籤或 Git 提交雜湊值。以下範例對應 [Git 提交 `14c29c4`](https://github.com/yihong1120/CHD-Detect-Dataset/tree/14c29c4744e637aae0441a6a734f5b7f0d0495e1)。若從 OneDrive 下載資料集，請在研究方法中一併記錄下載日期。[引用資料檔](./CITATION.cff)
+請引用實際使用的版本。[通用 DOI](https://doi.org/10.5281/zenodo.25623797) 涵蓋所有版本，以下範例引用 [v1.0.0 的 DOI](https://doi.org/10.5281/zenodo.25623798)。Zenodo 封存的是 GitHub 儲存庫。若從 OneDrive 下載完整資料集，請在研究方法中一併記錄下載日期。[引用資料檔](./CITATION.cff)
 
 **BibTeX**
 
 ```bibtex
-@dataset{chd_detect_dataset,
+@misc{chd_detect_dataset,
   author    = {Wong, Yi Hung and Chang, Po Kai and Chang, Chia Jung and Cheng, Chung Nan},
   title     = {{CHD Detect Dataset}},
   year      = {2026},
-  publisher = {GitHub},
-  url       = {https://github.com/yihong1120/CHD-Detect-Dataset/tree/14c29c4744e637aae0441a6a734f5b7f0d0495e1}
+  publisher = {Zenodo},
+  version   = {v1.0.0},
+  doi       = {10.5281/zenodo.25623798},
+  url       = {https://doi.org/10.5281/zenodo.25623798}
 }
 ```
 
 **建議引用格式（APA）**
 
-> Wong, Y. H., Chang, P. K., Chang, C. J., & Cheng, C. N. (2026). *CHD Detect Dataset* (Commit 14c29c4) [Data set]. GitHub. <https://github.com/yihong1120/CHD-Detect-Dataset/tree/14c29c4744e637aae0441a6a734f5b7f0d0495e1>
+> Wong, Y. H., Chang, P. K., Chang, C. J., & Cheng, C. N. (2026). *CHD Detect Dataset* (Version 1.0.0) [GitHub repository archive]. Zenodo. <https://doi.org/10.5281/zenodo.25623798>
 
 若也使用了 [Construction Hazard Detection 軟體](https://github.com/yihong1120/Construction-Hazard-Detection#citation)，請另行引用實際使用的軟體版本。[Zenodo DOI](https://doi.org/10.5281/zenodo.25186297) 僅對應主程式 v6.0.0。
 

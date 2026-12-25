@@ -9,6 +9,7 @@
 <h1 align="center">CHD Detect Dataset</h1>
 
 <p align="center">
+  <a href="https://doi.org/10.5281/zenodo.25623797"><img src="https://zenodo.org/badge/github/1505807570.svg" alt="DOI Zenodo de toutes les versions"></a>
   <a href="#format-des-annotations"><img src="https://img.shields.io/badge/YOLO-Detect-0069B4" alt="Format des annotations YOLO Detect"></a>
   <a href="https://huggingface.co/yihong1120/Construction-Hazard-Detection/tree/main/models/yolo26_detect_31cls"><img src="https://img.shields.io/badge/Hugging%20Face-YOLO26-FFD21E?logo=huggingface" alt="Modèles YOLO26 sur Hugging Face"></a>
   <a href="#validation-yolo26"><img src="https://img.shields.io/badge/Validation-50%20configurations-5156B8" alt="Résultats de validation des 50 configurations YOLO26"></a>
@@ -338,23 +339,25 @@ Cherchez l’original dans `images/val/`. Remplacez l’extension par `.txt` pou
 
 ## Citation
 
-Si vous utilisez le jeu de données CHD Detect Dataset dans un article ou un rapport technique, indiquez le tag de version ou le commit Git utilisé. Les exemples ci-dessous correspondent au [commit `14c29c4`](https://github.com/yihong1120/CHD-Detect-Dataset/tree/14c29c4744e637aae0441a6a734f5b7f0d0495e1). Si vous avez téléchargé l’archive depuis OneDrive, précisez aussi la date du téléchargement dans la section consacrée à la méthodologie. [Métadonnées de citation](./CITATION.cff)
+Citez la version utilisée. Le [DOI commun à toutes les versions](https://doi.org/10.5281/zenodo.25623797) identifie le dépôt dans son ensemble. Les exemples ci-dessous citent [la version v1.0.0](https://doi.org/10.5281/zenodo.25623798) du dépôt GitHub archivée sur Zenodo. Si vous avez utilisé le jeu de données complet disponible sur OneDrive, précisez aussi la date du téléchargement dans votre méthodologie. [Métadonnées de citation](./CITATION.cff)
 
 **BibTeX**
 
 ```bibtex
-@dataset{chd_detect_dataset,
+@misc{chd_detect_dataset,
   author    = {Wong, Yi Hung and Chang, Po Kai and Chang, Chia Jung and Cheng, Chung Nan},
   title     = {{CHD Detect Dataset}},
   year      = {2026},
-  publisher = {GitHub},
-  url       = {https://github.com/yihong1120/CHD-Detect-Dataset/tree/14c29c4744e637aae0441a6a734f5b7f0d0495e1}
+  publisher = {Zenodo},
+  version   = {v1.0.0},
+  doi       = {10.5281/zenodo.25623798},
+  url       = {https://doi.org/10.5281/zenodo.25623798}
 }
 ```
 
 **Référence suggérée au format APA**
 
-> Wong, Y. H., Chang, P. K., Chang, C. J., & Cheng, C. N. (2026). *CHD Detect Dataset* (Commit 14c29c4) [Data set]. GitHub. <https://github.com/yihong1120/CHD-Detect-Dataset/tree/14c29c4744e637aae0441a6a734f5b7f0d0495e1>
+> Wong, Y. H., Chang, P. K., Chang, C. J., & Cheng, C. N. (2026). *CHD Detect Dataset* (Version 1.0.0) [GitHub repository archive]. Zenodo. <https://doi.org/10.5281/zenodo.25623798>
 
 Si vous avez également utilisé le [logiciel Construction Hazard Detection](https://github.com/yihong1120/Construction-Hazard-Detection#citation), citez séparément la version utilisée. Le [DOI Zenodo de la version v6.0.0](https://doi.org/10.5281/zenodo.25186297) désigne uniquement le logiciel.
 

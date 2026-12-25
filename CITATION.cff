@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 type: dataset
 title: CHD Detect Dataset
+doi: 10.5281/zenodo.25623797
 authors:
   - family-names: Wong
     given-names: Yi Hung
