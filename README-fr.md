@@ -96,7 +96,7 @@ yolo detect train data="$PWD/data.yaml" model="$weights"
 
 ## Validation YOLO26
 
-[Modèles à 31 classes](https://huggingface.co/yihong1120/Construction-Hazard-Detection/tree/91cc2066557ec184844d126e24ce5288734b82f4/models/chd31) · [Méthode et graphiques](https://huggingface.co/yihong1120/Construction-Hazard-Detection/blob/91cc2066557ec184844d126e24ce5288734b82f4/evaluation/chd31/README.md) · [Révision `91cc206`](https://huggingface.co/yihong1120/Construction-Hazard-Detection/tree/91cc2066557ec184844d126e24ce5288734b82f4)
+[Modèles à 31 classes](https://huggingface.co/yihong1120/Construction-Hazard-Detection/tree/0c1f6624c473926a46c253a4635a324397371b9c/models/yolo26_detect_31cls) · [Méthode et graphiques](https://huggingface.co/yihong1120/Construction-Hazard-Detection/blob/0c1f6624c473926a46c253a4635a324397371b9c/evaluation/yolo26_detect_31cls/README.md) · [Révision `0c1f662`](https://huggingface.co/yihong1120/Construction-Hazard-Detection/tree/0c1f6624c473926a46c253a4635a324397371b9c)
 
 Les 50 configurations ont été évaluées sur les mêmes 3 865 images de validation et 34 786 boîtes. Les 15 460 images d’entraînement du jeu initial ont donné 46 236 images après augmentation. Les empreintes SHA-256 confirment que les images et les annotations de validation sont inchangées et qu’aucun JPEG identique ne figure dans les deux ensembles. Des scènes similaires peuvent toutefois apparaître dans les deux ensembles. Il n’existe pas de jeu de test indépendant.
 
@@ -117,7 +117,7 @@ Les 50 configurations ont été évaluées sur les mêmes 3 865 images de vali
 
 [50 résultats](metadata/yolo26_summary.csv) · [1 550 résultats par classe](metadata/yolo26_per_class.csv) · [Meilleure AP par classe](metadata/yolo26_best_by_class.csv) · [Écart entre 960 et 640](metadata/yolo26_resolution_delta.csv)
 
-Utilisez les modèles de `models/chd31/` pour ces classes. Les anciens modèles à 11 classes utilisent d’autres identifiants. Les modèles sont sous licence AGPL-3.0. Voir les [conditions du jeu de données](#sources-et-licence).
+Utilisez les modèles de `models/yolo26_detect_31cls/` pour ces classes. Les anciens modèles à 11 classes utilisent d’autres identifiants. Les modèles sont sous licence AGPL-3.0. Voir les [conditions du jeu de données](#sources-et-licence).
 
 ## Classes d’objets
 

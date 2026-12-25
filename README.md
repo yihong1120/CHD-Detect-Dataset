@@ -96,7 +96,7 @@ yolo detect train data="$PWD/data.yaml" model="$weights"
 
 ## YOLO26 validation
 
-[Download the 31-class models](https://huggingface.co/yihong1120/Construction-Hazard-Detection/tree/91cc2066557ec184844d126e24ce5288734b82f4/models/chd31) · [Validation method and charts](https://huggingface.co/yihong1120/Construction-Hazard-Detection/blob/91cc2066557ec184844d126e24ce5288734b82f4/evaluation/chd31/README.md) · [Model revision `91cc206`](https://huggingface.co/yihong1120/Construction-Hazard-Detection/tree/91cc2066557ec184844d126e24ce5288734b82f4)
+[Download the 31-class models](https://huggingface.co/yihong1120/Construction-Hazard-Detection/tree/0c1f6624c473926a46c253a4635a324397371b9c/models/yolo26_detect_31cls) · [Validation method and charts](https://huggingface.co/yihong1120/Construction-Hazard-Detection/blob/0c1f6624c473926a46c253a4635a324397371b9c/evaluation/yolo26_detect_31cls/README.md) · [Model revision `0c1f662`](https://huggingface.co/yihong1120/Construction-Hazard-Detection/tree/0c1f6624c473926a46c253a4635a324397371b9c)
 
 The 50 configurations use all 3,865 validation images and 34,786 boxes. The training directory contained 46,236 images after augmentation. The source dataset below still contains 15,460 training images. SHA-256 checks confirmed unchanged validation images and labels, with no identical JPEG shared between augmented training and validation. Similar scenes may still overlap. There is no independent test split.
 
@@ -117,7 +117,7 @@ The 50 configurations use all 3,865 validation images and 34,786 boxes. The trai
 
 [All 50 results](metadata/yolo26_summary.csv) · [1,550 per-class results](metadata/yolo26_per_class.csv) · [Best AP by class](metadata/yolo26_best_by_class.csv) · [960 minus 640](metadata/yolo26_resolution_delta.csv)
 
-Use only the `models/chd31/` files for this class map. The earlier 11-class weights use different IDs. The models follow the model repository’s AGPL-3.0 licence. Dataset rights are described [below](#sources-and-licence).
+Use only the `models/yolo26_detect_31cls/` files for this class map. The earlier 11-class weights use different IDs. The models follow the model repository’s AGPL-3.0 licence. Dataset rights are described [below](#sources-and-licence).
 
 ## Object classes
 

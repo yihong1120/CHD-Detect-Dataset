@@ -96,7 +96,7 @@ yolo detect train data="$PWD/data.yaml" model="$weights"
 
 ## YOLO26 驗證結果
 
-[下載 31 類模型](https://huggingface.co/yihong1120/Construction-Hazard-Detection/tree/91cc2066557ec184844d126e24ce5288734b82f4/models/chd31) · [驗證方法與圖表](https://huggingface.co/yihong1120/Construction-Hazard-Detection/blob/91cc2066557ec184844d126e24ce5288734b82f4/evaluation/chd31/README.md) · [模型版本 `91cc206`](https://huggingface.co/yihong1120/Construction-Hazard-Detection/tree/91cc2066557ec184844d126e24ce5288734b82f4)
+[下載 31 類模型](https://huggingface.co/yihong1120/Construction-Hazard-Detection/tree/0c1f6624c473926a46c253a4635a324397371b9c/models/yolo26_detect_31cls) · [驗證方法與圖表](https://huggingface.co/yihong1120/Construction-Hazard-Detection/blob/0c1f6624c473926a46c253a4635a324397371b9c/evaluation/yolo26_detect_31cls/README.md) · [模型版本 `0c1f662`](https://huggingface.co/yihong1120/Construction-Hazard-Detection/tree/0c1f6624c473926a46c253a4635a324397371b9c)
 
 50 組設定都使用相同的 3,865 張驗證影像、34,786 個標註框。原始訓練集有 15,460 張，這次訓練使用擴充後的 46,236 張。逐檔比對 SHA-256 後，確認驗證影像與標註均未改動，擴充訓練集和驗證集之間也沒有內容完全相同的 JPEG。相似場景仍可能跨集合出現。本資料集沒有獨立測試集。
 
@@ -117,7 +117,7 @@ yolo detect train data="$PWD/data.yaml" model="$weights"
 
 [50 組完整結果](metadata/yolo26_summary.csv) · [1,550 筆逐類指標](metadata/yolo26_per_class.csv) · [各類最高 AP](metadata/yolo26_best_by_class.csv) · [960 與 640 的差值](metadata/yolo26_resolution_delta.csv)
 
-請使用 `models/chd31/` 下的模型。舊版 11 類模型的類別 ID 不同。模型沿用模型庫的 AGPL-3.0 授權，資料集的適用範圍請見[來源與授權](#來源與授權)。
+請使用 `models/yolo26_detect_31cls/` 下的模型。舊版 11 類模型的類別 ID 不同。模型沿用模型庫的 AGPL-3.0 授權，資料集的適用範圍請見[來源與授權](#來源與授權)。
 
 ## 物件類別總表
 
