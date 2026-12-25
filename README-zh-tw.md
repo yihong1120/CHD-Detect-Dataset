@@ -18,6 +18,7 @@
 
 <p align="center">
   <a href="https://1drv.ms/u/c/fe8347250d266d29/IQBPGofzRJs7TKHWB8mmndqQAQDoRLQ8PMHdzVR-QjpEDVY?e=c6aby3"><strong>下載 Detect 資料集</strong></a> ·
+  <a href="#yolo26-驗證結果">YOLO26 驗證</a> ·
   <a href="#快速開始">快速開始</a> ·
   <a href="#物件類別總表">類別</a> ·
   <a href="#標註欄位與屬性">標註</a> ·
@@ -92,6 +93,31 @@ for split, expected in {"train": (15460, 135077), "val": (3865, 34786)}.items():
 read -r -p "物件偵測模型權重檔路徑 (.pt) " weights
 yolo detect train data="$PWD/data.yaml" model="$weights"
 ```
+
+## YOLO26 驗證結果
+
+[下載 31 類模型](https://huggingface.co/yihong1120/Construction-Hazard-Detection/tree/91cc2066557ec184844d126e24ce5288734b82f4/models/chd31) · [驗證方法與圖表](https://huggingface.co/yihong1120/Construction-Hazard-Detection/blob/91cc2066557ec184844d126e24ce5288734b82f4/evaluation/chd31/README.md) · [模型版本 `91cc206`](https://huggingface.co/yihong1120/Construction-Hazard-Detection/tree/91cc2066557ec184844d126e24ce5288734b82f4)
+
+50 組設定都使用相同的 3,865 張驗證影像、34,786 個標註框。原始訓練集有 15,460 張，這次訓練使用擴充後的 46,236 張。逐檔比對 SHA-256 後，確認驗證影像與標註均未改動，擴充訓練集和驗證集之間也沒有內容完全相同的 JPEG。相似場景仍可能跨集合出現。本資料集沒有獨立測試集。
+
+下表為 batch 1 的 **mAP50–95（%）**。FP32 使用 ONNX Runtime CUDA，其餘使用 TensorRT。部分量化（Partial PTQ）讓 Detect 偵測頭保留浮點運算。兩種解析度分開訓練，各組實際完成的輪數也有差異。
+
+| YOLO26 | 輸入尺寸 | FP32 | FP16 | INT8 PTQ | INT8 QAT | Partial PTQ |
+|---|---:|---:|---:|---:|---:|---:|
+| YOLO26n | 640 | 46.95 | 46.95 | 46.37 | 45.84 | 46.44 |
+| YOLO26n | 960 | 49.43 | 49.41 | 48.23 | 48.33 | 48.74 |
+| YOLO26s | 640 | 53.11 | 53.09 | 52.39 | 51.64 | 52.57 |
+| YOLO26s | 960 | 55.32 | 55.25 | 54.56 | 53.16 | 54.73 |
+| YOLO26m | 640 | 56.48 | 56.46 | 55.90 | 55.38 | 56.25 |
+| YOLO26m | 960 | 58.15 | 58.15 | 56.73 | 57.41 | 57.66 |
+| YOLO26l | 640 | 58.15 | 58.10 | 57.04 | 56.12 | 57.96 |
+| YOLO26l | 960 | 60.02 | 59.98 | 59.00 | 58.44 | 59.87 |
+| YOLO26x | 640 | 59.56 | 59.53 | 57.35 | 57.84 | 59.31 |
+| YOLO26x | 960 | 60.56 | 60.49 | 49.05 | 58.61 | 59.88 |
+
+[50 組完整結果](metadata/yolo26_summary.csv) · [1,550 筆逐類指標](metadata/yolo26_per_class.csv) · [各類最高 AP](metadata/yolo26_best_by_class.csv) · [960 與 640 的差值](metadata/yolo26_resolution_delta.csv)
+
+請使用 `models/chd31/` 下的模型。舊版 11 類模型的類別 ID 不同。模型沿用模型庫的 AGPL-3.0 授權，資料集的適用範圍請見[來源與授權](#來源與授權)。
 
 ## 物件類別總表
 

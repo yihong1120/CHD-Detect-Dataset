@@ -18,6 +18,7 @@
 
 <p align="center">
   <a href="https://1drv.ms/u/c/fe8347250d266d29/IQBPGofzRJs7TKHWB8mmndqQAQDoRLQ8PMHdzVR-QjpEDVY?e=c6aby3"><strong>Télécharger Detect</strong></a> ·
+  <a href="#validation-yolo26">Validation YOLO26</a> ·
   <a href="#démarrage-rapide">Démarrage</a> ·
   <a href="#classes-dobjets">Classes</a> ·
   <a href="#format-des-annotations">Annotations</a> ·
@@ -92,6 +93,31 @@ Si nécessaire, installez [Ultralytics](https://docs.ultralytics.com/quickstart/
 read -r -p "Chemin des poids du modèle Detect (.pt) " weights
 yolo detect train data="$PWD/data.yaml" model="$weights"
 ```
+
+## Validation YOLO26
+
+[Modèles à 31 classes](https://huggingface.co/yihong1120/Construction-Hazard-Detection/tree/91cc2066557ec184844d126e24ce5288734b82f4/models/chd31) · [Méthode et graphiques](https://huggingface.co/yihong1120/Construction-Hazard-Detection/blob/91cc2066557ec184844d126e24ce5288734b82f4/evaluation/chd31/README.md) · [Révision `91cc206`](https://huggingface.co/yihong1120/Construction-Hazard-Detection/tree/91cc2066557ec184844d126e24ce5288734b82f4)
+
+Les 50 configurations ont été évaluées sur les mêmes 3 865 images de validation et 34 786 boîtes. Les 15 460 images d’entraînement du jeu initial ont donné 46 236 images après augmentation. Les empreintes SHA-256 confirment que les images et les annotations de validation sont inchangées et qu’aucun JPEG identique ne figure dans les deux ensembles. Des scènes similaires peuvent toutefois apparaître dans les deux ensembles. Il n’existe pas de jeu de test indépendant.
+
+**mAP50–95 des boîtes (%)**, avec un lot de taille 1. La colonne FP32 utilise ONNX Runtime CUDA et les autres utilisent TensorRT. La quantification partielle conserve la tête de détection en virgule flottante. Les deux résolutions ont fait l’objet d’entraînements distincts et le nombre d’époques varie.
+
+| YOLO26 | Entrée | FP32 | FP16 | INT8 PTQ | INT8 QAT | Partial PTQ |
+|---|---:|---:|---:|---:|---:|---:|
+| YOLO26n | 640 | 46,95 | 46,95 | 46,37 | 45,84 | 46,44 |
+| YOLO26n | 960 | 49,43 | 49,41 | 48,23 | 48,33 | 48,74 |
+| YOLO26s | 640 | 53,11 | 53,09 | 52,39 | 51,64 | 52,57 |
+| YOLO26s | 960 | 55,32 | 55,25 | 54,56 | 53,16 | 54,73 |
+| YOLO26m | 640 | 56,48 | 56,46 | 55,90 | 55,38 | 56,25 |
+| YOLO26m | 960 | 58,15 | 58,15 | 56,73 | 57,41 | 57,66 |
+| YOLO26l | 640 | 58,15 | 58,10 | 57,04 | 56,12 | 57,96 |
+| YOLO26l | 960 | 60,02 | 59,98 | 59,00 | 58,44 | 59,87 |
+| YOLO26x | 640 | 59,56 | 59,53 | 57,35 | 57,84 | 59,31 |
+| YOLO26x | 960 | 60,56 | 60,49 | 49,05 | 58,61 | 59,88 |
+
+[50 résultats](metadata/yolo26_summary.csv) · [1 550 résultats par classe](metadata/yolo26_per_class.csv) · [Meilleure AP par classe](metadata/yolo26_best_by_class.csv) · [Écart entre 960 et 640](metadata/yolo26_resolution_delta.csv)
+
+Utilisez les modèles de `models/chd31/` pour ces classes. Les anciens modèles à 11 classes utilisent d’autres identifiants. Les modèles sont sous licence AGPL-3.0. Voir les [conditions du jeu de données](#sources-et-licence).
 
 ## Classes d’objets
 

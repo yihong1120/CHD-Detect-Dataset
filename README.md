@@ -18,6 +18,7 @@
 
 <p align="center">
   <a href="https://1drv.ms/u/c/fe8347250d266d29/IQBPGofzRJs7TKHWB8mmndqQAQDoRLQ8PMHdzVR-QjpEDVY?e=c6aby3"><strong>Download Detect</strong></a> ·
+  <a href="#yolo26-validation">YOLO26 validation</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#object-classes">Classes</a> ·
   <a href="#annotation-format">Annotations</a> ·
@@ -92,6 +93,31 @@ Install [Ultralytics](https://docs.ultralytics.com/quickstart/) with `python -m 
 read -r -p "Path to Detect model weights (.pt) " weights
 yolo detect train data="$PWD/data.yaml" model="$weights"
 ```
+
+## YOLO26 validation
+
+[Download the 31-class models](https://huggingface.co/yihong1120/Construction-Hazard-Detection/tree/91cc2066557ec184844d126e24ce5288734b82f4/models/chd31) · [Validation method and charts](https://huggingface.co/yihong1120/Construction-Hazard-Detection/blob/91cc2066557ec184844d126e24ce5288734b82f4/evaluation/chd31/README.md) · [Model revision `91cc206`](https://huggingface.co/yihong1120/Construction-Hazard-Detection/tree/91cc2066557ec184844d126e24ce5288734b82f4)
+
+The 50 configurations use all 3,865 validation images and 34,786 boxes. The training directory contained 46,236 images after augmentation. The source dataset below still contains 15,460 training images. SHA-256 checks confirmed unchanged validation images and labels, with no identical JPEG shared between augmented training and validation. Similar scenes may still overlap. There is no independent test split.
+
+**Box mAP50–95 (%)** at batch 1. FP32 uses ONNX Runtime CUDA. The other columns use TensorRT. Partial PTQ leaves the Detect head in floating point. Each resolution was trained separately. Completed epochs differ between runs.
+
+| YOLO26 | Input | FP32 | FP16 | INT8 PTQ | INT8 QAT | Partial PTQ |
+|---|---:|---:|---:|---:|---:|---:|
+| YOLO26n | 640 | 46.95 | 46.95 | 46.37 | 45.84 | 46.44 |
+| YOLO26n | 960 | 49.43 | 49.41 | 48.23 | 48.33 | 48.74 |
+| YOLO26s | 640 | 53.11 | 53.09 | 52.39 | 51.64 | 52.57 |
+| YOLO26s | 960 | 55.32 | 55.25 | 54.56 | 53.16 | 54.73 |
+| YOLO26m | 640 | 56.48 | 56.46 | 55.90 | 55.38 | 56.25 |
+| YOLO26m | 960 | 58.15 | 58.15 | 56.73 | 57.41 | 57.66 |
+| YOLO26l | 640 | 58.15 | 58.10 | 57.04 | 56.12 | 57.96 |
+| YOLO26l | 960 | 60.02 | 59.98 | 59.00 | 58.44 | 59.87 |
+| YOLO26x | 640 | 59.56 | 59.53 | 57.35 | 57.84 | 59.31 |
+| YOLO26x | 960 | 60.56 | 60.49 | 49.05 | 58.61 | 59.88 |
+
+[All 50 results](metadata/yolo26_summary.csv) · [1,550 per-class results](metadata/yolo26_per_class.csv) · [Best AP by class](metadata/yolo26_best_by_class.csv) · [960 minus 640](metadata/yolo26_resolution_delta.csv)
+
+Use only the `models/chd31/` files for this class map. The earlier 11-class weights use different IDs. The models follow the model repository’s AGPL-3.0 licence. Dataset rights are described [below](#sources-and-licence).
 
 ## Object classes
 

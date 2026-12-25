@@ -36,3 +36,7 @@
 /metadata/*
 !/metadata/classes.csv
 !/metadata/cooccurrence.csv
+!/metadata/yolo26_summary.csv
+!/metadata/yolo26_per_class.csv
+!/metadata/yolo26_resolution_delta.csv
+!/metadata/yolo26_best_by_class.csv
