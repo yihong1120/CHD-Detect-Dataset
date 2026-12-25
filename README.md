@@ -9,6 +9,14 @@
 <h1 align="center">CHD Detect Dataset</h1>
 
 <p align="center">
+  <a href="#annotation-format"><img src="https://img.shields.io/badge/YOLO-Detect-0069B4" alt="YOLO Detect annotation format"></a>
+  <a href="https://huggingface.co/yihong1120/Construction-Hazard-Detection/tree/main/models/yolo26_detect_31cls"><img src="https://img.shields.io/badge/Hugging%20Face-YOLO26-FFD21E?logo=huggingface" alt="YOLO26 models on Hugging Face"></a>
+  <a href="#yolo26-validation"><img src="https://img.shields.io/badge/Validation-50%20configurations-5156B8" alt="Validation results for 50 YOLO26 configurations"></a>
+  <a href="#sources-and-licence"><img src="https://img.shields.io/badge/Original%20work-CC%20BY%204.0-00765A?logo=creativecommons&amp;logoColor=white" alt="CC BY 4.0 for original material and third-party exclusions"></a>
+  <a href="CITATION.cff"><img src="https://img.shields.io/badge/Citation-CFF-35516D" alt="Dataset citation metadata in CFF format"></a>
+</p>
+
+<p align="center">
   A <code>YOLO Detect</code> dataset with bounding boxes for people, protective equipment, machinery, vehicles and roadside infrastructure.
 </p>
 

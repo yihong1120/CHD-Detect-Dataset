@@ -9,6 +9,14 @@
 <h1 align="center">CHD Detect Dataset</h1>
 
 <p align="center">
+  <a href="#format-des-annotations"><img src="https://img.shields.io/badge/YOLO-Detect-0069B4" alt="Format des annotations YOLO Detect"></a>
+  <a href="https://huggingface.co/yihong1120/Construction-Hazard-Detection/tree/main/models/yolo26_detect_31cls"><img src="https://img.shields.io/badge/Hugging%20Face-YOLO26-FFD21E?logo=huggingface" alt="Modèles YOLO26 sur Hugging Face"></a>
+  <a href="#validation-yolo26"><img src="https://img.shields.io/badge/Validation-50%20configurations-5156B8" alt="Résultats de validation des 50 configurations YOLO26"></a>
+  <a href="#sources-et-licence"><img src="https://img.shields.io/badge/Cr%C3%A9ations%20originales-CC%20BY%204.0-00765A?logo=creativecommons&amp;logoColor=white" alt="CC BY 4.0 pour les créations originales et exclusions pour les contenus tiers"></a>
+  <a href="CITATION.cff"><img src="https://img.shields.io/badge/Citation-CFF-35516D" alt="Métadonnées de citation du jeu de données au format CFF"></a>
+</p>
+
+<p align="center">
   Un jeu de données <code>YOLO Detect</code> avec des boîtes englobantes pour les personnes, les équipements de protection, les engins, les véhicules et les équipements routiers.
 </p>
 

@@ -9,6 +9,14 @@
 <h1 align="center">CHD Detect Dataset</h1>
 
 <p align="center">
+  <a href="#標註欄位與屬性"><img src="https://img.shields.io/badge/YOLO-Detect-0069B4" alt="YOLO Detect 標註格式"></a>
+  <a href="https://huggingface.co/yihong1120/Construction-Hazard-Detection/tree/main/models/yolo26_detect_31cls"><img src="https://img.shields.io/badge/Hugging%20Face-YOLO26-FFD21E?logo=huggingface" alt="Hugging Face 上的 YOLO26 模型"></a>
+  <a href="#yolo26-驗證結果"><img src="https://img.shields.io/badge/%E9%A9%97%E8%AD%89%E7%B5%90%E6%9E%9C-50%20%E7%B5%84-5156B8" alt="YOLO26 的 50 組驗證結果"></a>
+  <a href="#來源與授權"><img src="https://img.shields.io/badge/%E5%8E%9F%E5%89%B5%E5%85%A7%E5%AE%B9-CC%20BY%204.0-00765A?logo=creativecommons&amp;logoColor=white" alt="原創內容的 CC BY 4.0 授權與第三方素材的適用範圍"></a>
+  <a href="CITATION.cff"><img src="https://img.shields.io/badge/%E5%BC%95%E7%94%A8-CFF-35516D" alt="資料集的 CFF 引用檔"></a>
+</p>
+
+<p align="center">
   工地危害偵測專案的 <code>YOLO Detect</code> 資料集，以外框標記人員、防護裝備、施工機具、車輛與道路設施。
 </p>
 
