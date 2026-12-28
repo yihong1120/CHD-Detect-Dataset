@@ -3,8 +3,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/yihong1120/Construction-Hazard-Detection">Construction Hazard Detection</a> · <strong>Detect 物件偵測</strong> · <a href="https://github.com/yihong1120/CHD-Pose-Dataset/blob/main/README-zh-tw.md">Pose 姿態估計</a>
+  <a href="https://github.com/yihong1120/Construction-Hazard-Detection">Construction Hazard Detection</a> · <strong>Detect 物件偵測</strong> · <a href="https://github.com/yihong1120/CHD-Pose-Dataset/blob/main/README-zh-tw.md">Pose 姿態估計</a> · <a href="https://github.com/yihong1120/CHD-Classify-Dataset/blob/main/README-zh-tw.md">Classify 影像分類</a><br>
+  <a href="https://github.com/yihong1120/CHD-OBB-Dataset/blob/main/README-zh-tw.md">OBB 旋轉框</a> · <a href="https://github.com/yihong1120/CHD-Segment-Dataset/blob/main/README-zh-tw.md">Segment 實例分割</a> · <a href="https://github.com/yihong1120/CHD-Semantic-Dataset/blob/main/README-zh-tw.md">Semantic 語意分割</a> · <a href="https://github.com/yihong1120/CHD-Depth-Dataset/blob/main/README-zh-tw.md">Depth 單目深度估測</a>
 </p>
+
+<p align="center"><small>其餘六個資料集皆為私人儲存庫，需取得存取權才能開啟。</small></p>
 
 <h1 align="center">CHD Detect Dataset</h1>
 
