@@ -388,4 +388,4 @@ The project’s CC BY 4.0 licence excludes original images, third-party images i
 
 Report missing labels, incorrect classes or split overlap in [Issues](https://github.com/yihong1120/CHD-Detect-Dataset/issues). Include the split (`train` or `val`), file name, class ID and suggested correction. If you can trace an image, include the source dataset URL, version and licence details.
 
-[Back to top](#chd-detect-dataset) · [Object classes](#object-classes) · [Pose dataset](https://github.com/yihong1120/CHD-Pose-Dataset)
+[Back to top](#chd-detect-dataset) · [Object classes](#object-classes) · [Pose](https://github.com/yihong1120/CHD-Pose-Dataset) · [Classify](https://github.com/yihong1120/CHD-Classify-Dataset) · [OBB](https://github.com/yihong1120/CHD-OBB-Dataset) · [Segment](https://github.com/yihong1120/CHD-Segment-Dataset) · [Semantic](https://github.com/yihong1120/CHD-Semantic-Dataset) · [Depth](https://github.com/yihong1120/CHD-Depth-Dataset)

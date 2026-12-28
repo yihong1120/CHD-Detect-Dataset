@@ -388,4 +388,4 @@ ID 順序與 `data.yaml` 一致。**訓練、驗證、合計** 計算標註框�
 
 若發現漏標、類別錯誤或分割重複，請在 [Issues](https://github.com/yihong1120/CHD-Detect-Dataset/issues) 附上 `train` 或 `val`、影像檔名、類別 ID 和建議修正。若能追溯影像出處，請一併提供原始資料集網址、版本與授權說明。
 
-[回到頁首](#chd-detect-dataset) · [物件類別總表](#物件類別總表) · [Pose 姿態估計資料集](https://github.com/yihong1120/CHD-Pose-Dataset/blob/main/README-zh-tw.md)
+[回到頁首](#chd-detect-dataset) · [物件類別總表](#物件類別總表) · [Pose](https://github.com/yihong1120/CHD-Pose-Dataset/blob/main/README-zh-tw.md) · [Classify](https://github.com/yihong1120/CHD-Classify-Dataset/blob/main/README-zh-tw.md) · [OBB](https://github.com/yihong1120/CHD-OBB-Dataset/blob/main/README-zh-tw.md) · [Segment](https://github.com/yihong1120/CHD-Segment-Dataset/blob/main/README-zh-tw.md) · [Semantic](https://github.com/yihong1120/CHD-Semantic-Dataset/blob/main/README-zh-tw.md) · [Depth](https://github.com/yihong1120/CHD-Depth-Dataset/blob/main/README-zh-tw.md)
