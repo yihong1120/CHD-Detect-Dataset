@@ -3,8 +3,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/yihong1120/Construction-Hazard-Detection">Construction Hazard Detection</a> · <strong>Object detection</strong> · <a href="https://github.com/yihong1120/CHD-Pose-Dataset">Pose estimation</a> · <a href="https://github.com/yihong1120/CHD-Classify-Dataset">Image classification</a><br>
-  <a href="https://github.com/yihong1120/CHD-OBB-Dataset">Oriented bounding boxes</a> · <a href="https://github.com/yihong1120/CHD-Segment-Dataset">Instance segmentation</a> · <a href="https://github.com/yihong1120/CHD-Semantic-Dataset">Semantic segmentation</a> · <a href="https://github.com/yihong1120/CHD-Depth-Dataset">Monocular depth estimation</a>
+  <a href="https://github.com/yihong1120/Construction-Hazard-Detection">Construction Hazard Detection</a><br>
+  <strong>Detect</strong> · <a href="https://github.com/yihong1120/CHD-Pose-Dataset">Pose</a> · <a href="https://github.com/yihong1120/CHD-Segment-Dataset">Segment</a> · <a href="https://github.com/yihong1120/CHD-Classify-Dataset">Classify</a> · <a href="https://github.com/yihong1120/CHD-OBB-Dataset">OBB</a> · <a href="https://github.com/yihong1120/CHD-Semantic-Dataset">Semantic</a> · <a href="https://github.com/yihong1120/CHD-Depth-Dataset">Depth</a>
 </p>
 
 <p align="center"><small>Access to the other six dataset repositories requires an invitation.</small></p>
@@ -388,4 +388,4 @@ The project’s CC BY 4.0 licence excludes original images, third-party images i
 
 Report missing labels, incorrect classes or split overlap in [Issues](https://github.com/yihong1120/CHD-Detect-Dataset/issues). Include the split (`train` or `val`), file name, class ID and suggested correction. If you can trace an image, include the source dataset URL, version and licence details.
 
-[Back to top](#chd-detect-dataset) · [Object classes](#object-classes) · [Pose](https://github.com/yihong1120/CHD-Pose-Dataset) · [Classify](https://github.com/yihong1120/CHD-Classify-Dataset) · [OBB](https://github.com/yihong1120/CHD-OBB-Dataset) · [Segment](https://github.com/yihong1120/CHD-Segment-Dataset) · [Semantic](https://github.com/yihong1120/CHD-Semantic-Dataset) · [Depth](https://github.com/yihong1120/CHD-Depth-Dataset)
+[Back to top](#chd-detect-dataset) · [Object classes](#object-classes) · [Pose](https://github.com/yihong1120/CHD-Pose-Dataset) · [Segment](https://github.com/yihong1120/CHD-Segment-Dataset) · [Classify](https://github.com/yihong1120/CHD-Classify-Dataset) · [OBB](https://github.com/yihong1120/CHD-OBB-Dataset) · [Semantic](https://github.com/yihong1120/CHD-Semantic-Dataset) · [Depth](https://github.com/yihong1120/CHD-Depth-Dataset)

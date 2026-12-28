@@ -3,8 +3,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/yihong1120/Construction-Hazard-Detection">Construction Hazard Detection</a> · <strong>Détection d’objets</strong> · <a href="https://github.com/yihong1120/CHD-Pose-Dataset/blob/main/README-fr.md">Estimation de pose</a> · <a href="https://github.com/yihong1120/CHD-Classify-Dataset/blob/main/README-fr.md">Classification d’images</a><br>
-  <a href="https://github.com/yihong1120/CHD-OBB-Dataset/blob/main/README-fr.md">Boîtes englobantes orientées</a> · <a href="https://github.com/yihong1120/CHD-Segment-Dataset/blob/main/README-fr.md">Segmentation d’instances</a> · <a href="https://github.com/yihong1120/CHD-Semantic-Dataset/blob/main/README-fr.md">Segmentation sémantique</a> · <a href="https://github.com/yihong1120/CHD-Depth-Dataset/blob/main/README-fr.md">Estimation monoculaire de profondeur</a>
+  <a href="https://github.com/yihong1120/Construction-Hazard-Detection">Construction Hazard Detection</a><br>
+  <strong>Detect</strong> · <a href="https://github.com/yihong1120/CHD-Pose-Dataset/blob/main/README-fr.md">Pose</a> · <a href="https://github.com/yihong1120/CHD-Segment-Dataset/blob/main/README-fr.md">Segment</a> · <a href="https://github.com/yihong1120/CHD-Classify-Dataset/blob/main/README-fr.md">Classify</a> · <a href="https://github.com/yihong1120/CHD-OBB-Dataset/blob/main/README-fr.md">OBB</a> · <a href="https://github.com/yihong1120/CHD-Semantic-Dataset/blob/main/README-fr.md">Semantic</a> · <a href="https://github.com/yihong1120/CHD-Depth-Dataset/blob/main/README-fr.md">Depth</a>
 </p>
 
 <p align="center"><small>L’accès aux six autres dépôts de données se fait sur invitation.</small></p>
@@ -388,4 +388,4 @@ La licence CC BY 4.0 du projet exclut les images originales, les images de tiers
 
 Signalez les annotations manquantes, les erreurs de classe ou les chevauchements dans [Issues](https://github.com/yihong1120/CHD-Detect-Dataset/issues). Précisez le sous-ensemble (`train` ou `val`), le nom du fichier, l’identifiant de classe et la correction proposée. Si vous connaissez l’origine d’une image, ajoutez l’URL, la version et la licence du jeu source.
 
-[Haut de page](#chd-detect-dataset) · [Classes d’objets](#classes-dobjets) · [Pose](https://github.com/yihong1120/CHD-Pose-Dataset/blob/main/README-fr.md) · [Classify](https://github.com/yihong1120/CHD-Classify-Dataset/blob/main/README-fr.md) · [OBB](https://github.com/yihong1120/CHD-OBB-Dataset/blob/main/README-fr.md) · [Segment](https://github.com/yihong1120/CHD-Segment-Dataset/blob/main/README-fr.md) · [Semantic](https://github.com/yihong1120/CHD-Semantic-Dataset/blob/main/README-fr.md) · [Depth](https://github.com/yihong1120/CHD-Depth-Dataset/blob/main/README-fr.md)
+[Haut de page](#chd-detect-dataset) · [Classes d’objets](#classes-dobjets) · [Pose](https://github.com/yihong1120/CHD-Pose-Dataset/blob/main/README-fr.md) · [Segment](https://github.com/yihong1120/CHD-Segment-Dataset/blob/main/README-fr.md) · [Classify](https://github.com/yihong1120/CHD-Classify-Dataset/blob/main/README-fr.md) · [OBB](https://github.com/yihong1120/CHD-OBB-Dataset/blob/main/README-fr.md) · [Semantic](https://github.com/yihong1120/CHD-Semantic-Dataset/blob/main/README-fr.md) · [Depth](https://github.com/yihong1120/CHD-Depth-Dataset/blob/main/README-fr.md)
